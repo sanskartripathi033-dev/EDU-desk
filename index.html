@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduDesk – Teacher Portal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #f7f7f6;
+            --border: #e8e8e6;
+            --text: #1a1a1a;
+            --muted: #888880;
+            --accent: #2563eb;
+            --accent-soft: #eff4ff;
+            --green: #16a34a;
+            --green-soft: #f0fdf4;
+            --red: #dc2626;
+            --red-soft: #fef2f2;
+            --yellow: #d97706;
+            --yellow-soft: #fffbeb;
+            --radius: 10px;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* ---- AUTH ---- */
+        #auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+        }
+
+        .auth-box {
+            width: 360px;
+            padding: 40px 36px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .auth-logo {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .auth-logo span {
+            color: var(--accent);
+        }
+
+        .auth-sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            background: var(--surface);
+            transition: all .15s;
+        }
+
+        .auth-tab.active {
+            background: #fff;
+            color: var(--text);
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        input[type=text],
+        input[type=email],
+        input[type=password] {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .15s;
+            background: var(--bg);
+        }
+
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all .15s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .btn-danger {
+            background: var(--red-soft);
+            color: var(--red);
+            border: 1px solid #fecaca;
+        }
+
+        .btn-green {
+            background: var(--green-soft);
+            color: var(--green);
+            border: 1px solid #bbf7d0;
+        }
+
+        /* ---- APP SHELL ---- */
+        #app {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 52px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 100;
+        }
+
+        .topbar-logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .topbar-logo span {
+            color: var(--accent);
+        }
+
+        .topbar-spacer {
+            flex: 1;
+        }
+
+        .topbar-user {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .topbar-user strong {
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            flex: 1;
+        }
+
+        /* ---- SIDEBAR ---- */
+        .sidebar {
+            width: 200px;
+            border-right: 1px solid var(--border);
+            padding: 16px 10px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-height: calc(100vh - 52px);
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            padding: 10px 8px 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 400;
+            transition: all .12s;
+        }
+
+        .nav-item:hover {
+            background: var(--surface);
+        }
+
+        .nav-item.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .nav-item .icon {
+            width: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* ---- MAIN ---- */
+        .main {
+            flex: 1;
+            padding: 24px;
+            overflow: auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ---- PAGE HEADER ---- */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .page-sub {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* ---- CARDS / GRID ---- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ---- TABLE ---- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            text-align: left;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: var(--surface);
+        }
+
+        /* ---- BADGE ---- */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .badge-blue {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .badge-green {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .badge-yellow {
+            background: var(--yellow-soft);
+            color: var(--yellow);
+        }
+
+        .badge-red {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        .badge-gray {
+            background: var(--surface);
+            color: var(--muted);
+        }
+
+        /* ---- FORM ---- */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: #fff;
+            color: var(--text);
+        }
+
+        select:focus {
+            border-color: var(--accent);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        /* ---- MODAL ---- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 14px;
+            padding: 24px;
+            width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--muted);
+            line-height: 1;
+        }
+
+        /* ---- STAT TILES ---- */
+        .stat-tiles {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+        }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* ---- TODO ---- */
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-item input[type=checkbox] {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .todo-text {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .todo-text.done {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .todo-meta {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* ---- FILE UPLOAD ---- */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+
+        .file-icon {
+            font-size: 18px;
+        }
+
+        .file-name {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* ---- CHECK LIST ---- */
+        .student-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .student-row:last-child {
+            border-bottom: none;
+        }
+
+        .student-name {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .check-col {
+            width: 70px;
+            text-align: center;
+        }
+
+        .check-col input[type=checkbox] {
+            accent-color: var(--accent);
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ---- SECTION DIVIDER ---- */
+        .section-gap {
+            margin-bottom: 16px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 16px 0;
+        }
+
+        /* ---- QUICK BUTTONS ---- */
+        .quick-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .quick-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            cursor: pointer;
+            background: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            transition: all .12s;
+        }
+
+        .quick-btn:hover {
+            background: var(--surface);
+            border-color: #ccc;
+        }
+
+        .quick-btn .qb-icon {
+            font-size: 16px;
+        }
+
+        .qb-active {
+            background: var(--accent-soft);
+            border-color: #bcd0fb;
+            color: var(--accent);
+        }
+
+        /* ---- FILTER ROW ---- */
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .filter-row select {
+            width: auto;
+        }
+
+        .filter-row input[type=text] {
+            width: 200px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== AUTH SCREEN ===== -->
+    <div id="auth-screen">
+        <div class="auth-box">
+            <div class="auth-logo">Edu<span>Desk</span></div>
+            <div class="auth-sub">Teacher Management Portal</div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchTab('login')">Sign In</div>
+                <div class="auth-tab" onclick="switchTab('register')">Register</div>
+            </div>
+
+            <!-- Login -->
+            <div id="tab-login">
+                <div class="field"><label>Email</label><input type="email" id="login-email"
+                        placeholder="you@school.edu"></div>
+                <div class="field"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In</button>
+                <div id="login-err" style="color:var(--red);font-size:12px;margin-top:8px;"></div>
+            </div>
+
+            <!-- Register -->
+            <div id="tab-register" style="display:none">
+                <div class="field"><label>Full Name</label><input type="text" id="reg-name"
+                        placeholder="Ms. Priya Sharma"></div>
+                <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="you@school.edu">
+                </div>
+                <div class="field"><label>Password</label><input type="password" id="reg-pass"
+                        placeholder="Min. 6 characters"></div>
+                <div class="field"><label>School</label><input type="text" id="reg-school"
+                        placeholder="Delhi Public School"></div>
+                <button class="btn btn-primary btn-full" onclick="doRegister()">Create Account</button>
+                <div id="reg-err" style="color:var(--red);font-size:12px;margin-top:8px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== APP ===== -->
+    <div id="app">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-logo">Edu<span>Desk</span></div>
+            <div class="topbar-spacer"></div>
+            <div class="topbar-user">Logged in as <strong id="topbar-name"></strong></div>
+            <button class="btn btn-secondary btn-sm" onclick="doLogout()">Sign Out</button>
+        </div>
+
+        <div class="layout">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="nav-label">Overview</div>
+                <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span
+                        class="icon">🏠</span> Dashboard</div>
+                <div class="nav-label">Classes</div>
+                <div class="nav-item" data-page="classes" onclick="navigate('classes')"><span class="icon">📚</span> My
+                    Classes</div>
+                <div class="nav-item" data-page="records" onclick="navigate('records')"><span class="icon">📋</span>
+                    Records</div>
+                <div class="nav-item" data-page="exams" onclick="navigate('exams')"><span class="icon">📝</span> Exams &
+                    Papers</div>
+                <div class="nav-label">Materials</div>
+                <div class="nav-item" data-page="files" onclick="navigate('files')"><span class="icon">📁</span> PPTs &
+                    PDFs</div>
+                <div class="nav-label">Students</div>
+                <div class="nav-item" data-page="students" onclick="navigate('students')"><span class="icon">👥</span>
+                    Student Lists</div>
+                <div class="nav-item" data-page="assignments" onclick="navigate('assignments')"><span
+                        class="icon">✅</span> Assignments</div>
+                <div class="nav-label">Tools</div>
+                <div class="nav-item" data-page="todo" onclick="navigate('todo')"><span class="icon">📌</span> To-Do
+                    List</div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main">
+
+                <!-- ====== DASHBOARD ====== -->
+                <div id="page-dashboard" class="page active">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">Good morning, <span id="dash-name"></span> 👋</div>
+                            <div class="page-sub" id="dash-date"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-tiles">
+                        <div class="stat-tile">
+                            <div class="stat-num" id="stat-classes">0</div>
+                            <div class="stat-label">Classes</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-num" id="stat-students">0</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-num" id="stat-files">0</div>
+                            <div class="stat-label">Files</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-num" id="stat-todos">0</div>
+                            <div class="stat-label">Pending Tasks</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-btns">
+                        <button class="quick-btn" onclick="navigate('classes')"><span class="qb-icon">📚</span> My
+                            Classes</button>
+                        <button class="quick-btn" onclick="navigate('exams')"><span class="qb-icon">📝</span> Exams &
+                            Papers</button>
+                        <button class="quick-btn" onclick="navigate('files')"><span class="qb-icon">📁</span> Upload
+                            Files</button>
+                        <button class="quick-btn" onclick="navigate('students')"><span class="qb-icon">👥</span> Student
+                            Lists</button>
+                        <button class="quick-btn" onclick="navigate('assignments')"><span class="qb-icon">✅</span>
+                            Assignments</button>
+                        <button class="quick-btn" onclick="navigate('todo')"><span class="qb-icon">📌</span> To-Do
+                            List</button>
+                        <button class="quick-btn" onclick="openModal('modal-add-class')"><span class="qb-icon">➕</span>
+                            Add Class</button>
+                        <button class="quick-btn" onclick="openModal('modal-add-student')"><span
+                                class="qb-icon">👤</span> Add Student</button>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title">Recent Classes <button class="btn btn-sm btn-secondary"
+                                    onclick="navigate('classes')">View all</button></div>
+                            <div id="dash-classes-list">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📚</div>No classes yet
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Pending To-Dos <button class="btn btn-sm btn-secondary"
+                                    onclick="navigate('todo')">View all</button></div>
+                            <div id="dash-todo-list">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📌</div>No tasks yet
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== CLASSES ====== -->
+                <div id="page-classes" class="page">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">My Classes</div>
+                            <div class="page-sub">Manage your class records and lecture progress</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-add-class')">+ Add Class</button>
+                    </div>
+                    <div class="filter-row">
+                        <select id="filter-class-year" onchange="renderClassesTable()">
+                            <option value="">All Years</option>
+                            <option>2023-24</option>
+                            <option>2024-25</option>
+                            <option>2025-26</option>
+                        </select>
+                    </div>
+                    <div class="card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Class / Section</th>
+                                    <th>Subject</th>
+                                    <th>Year</th>
+                                    <th>Lecture No.</th>
+                                    <th>Last Taught</th>
+                                    <th>Students</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classes-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ====== RECORDS ====== -->
+                <div id="page-records" class="page">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">Class Records</div>
+                            <div class="page-sub">Track what was taught in each class</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-add-record')">+ Add Record</button>
+                    </div>
+                    <div class="filter-row">
+                        <select id="filter-record-class" onchange="renderRecordsTable()">
+                            <option value="">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Class</th>
+                                    <th>Subject</th>
+                                    <th>Lecture No.</th>
+                                    <th>Topic Taught</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="records-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ====== EXAMS ====== -->
+                <div id="page-exams" class="page">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">Exams & Papers</div>
+                            <div class="page-sub">Organise question papers, practice sets and main exams</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-add-exam')">+ Add Exam</button>
+                    </div>
+                    <div class="filter-row">
+                        <select id="filter-exam-class" onchange="renderExamsTable()">
+                            <option value="">All Classes</option>
+                        </select>
+                        <select id="filter-exam-type" onchange="renderExamsTable()">
+                            <option value="">All Types</option>
+                            <option>Main Exam</option>
+                            <option>Practice</option>
+                            <option>Unit Test</option>
+                            <option>Assignment</option>
+                        </select>
+                    </div>
+                    <div class="card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Class</th>
+                                    <th>Subject</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Max Marks</th>
+                                    <th>File</th>
+                                </tr>
+                            </thead>
+                            <tbody id="exams-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ====== FILES ====== -->
+                <div id="page-files" class="page">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">PPTs & PDFs</div>
+                            <div class="page-sub">Upload and organise your teaching materials</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-upload-file')">+ Upload File</button>
+                    </div>
+                    <div class="filter-row">
+                        <select id="filter-file-class" onchange="renderFilesGrid()">
+                            <option value="">All Classes</option>
+                        </select>
+                        <select id="filter-file-type" onchange="renderFilesGrid()">
+                            <option value="">All Types</option>
+                            <option>PPT</option>
+                            <option>PDF</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div id="files-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
+                </div>
+
+                <!-- ====== STUDENTS ====== -->
+                <div id="page-students" class="page">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">Student Lists</div>
+                            <div class="page-sub">View and manage students per class</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-add-student')">+ Add Student</button>
+                    </div>
+                    <div class="filter-row">
+                        <select id="filter-student-class" onchange="renderStudentsTable()">
+                            <option value="">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No.</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ====== ASSIGNMENTS ====== -->
+                <div id="page-assignments" class="page">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">Assignment Submissions</div>
+                            <div class="page-sub">Track submission and record checking</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-add-assignment')">+ New
+                            Assignment</button>
+                    </div>
+                    <div class="filter-row">
+                        <select id="filter-assign-class" onchange="loadAssignmentChecklist()">
+                            <option value="">Select Class</option>
+                        </select>
+                        <select id="filter-assign-name" onchange="loadAssignmentChecklist()">
+                            <option value="">Select Assignment</option>
+                        </select>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Student Checklist</div>
+                        <div
+                            style="display:flex;gap:40px;padding:8px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);">
+                            <span style="flex:1;">Student Name</span>
+                            <span style="width:80px;text-align:center;">Submitted</span>
+                            <span style="width:80px;text-align:center;">Checked</span>
+                        </div>
+                        <div id="assign-checklist"></div>
+                        <div style="margin-top:12px;display:flex;gap:8px;">
+                            <button class="btn btn-secondary btn-sm" onclick="exportAssignmentCSV()">⬇ Export
+                                CSV</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== TODO ====== -->
+                <div id="page-todo" class="page">
+                    <div class="page-header">
+                        <div>
+                            <div class="page-title">To-Do List</div>
+                            <div class="page-sub">Your personal task tracker</div>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title">Add Task</div>
+                            <div class="field"><label>Task</label><input type="text" id="todo-input"
+                                    placeholder="E.g. Grade Class 10A papers..."
+                                    onkeydown="if(event.key==='Enter')addTodo()"></div>
+                            <div class="form-row">
+                                <div class="field"><label>Priority</label>
+                                    <select id="todo-priority">
+                                        <option value="normal">Normal</option>
+                                        <option value="high">High</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                                <div class="field"><label>Due Date</label><input type="text" id="todo-due"
+                                        placeholder="e.g. 25 Mar"></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="addTodo()">+ Add Task</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Pending <span id="todo-count" class="badge badge-blue">0</span>
+                            </div>
+                            <div id="todo-list"></div>
+                        </div>
+                    </div>
+                    <div class="card section-gap" style="margin-top:14px;">
+                        <div class="card-title">Completed Tasks</div>
+                        <div id="todo-done-list"></div>
+                    </div>
+                </div>
+
+            </div><!-- /main -->
+        </div><!-- /layout -->
+    </div><!-- /app -->
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Add Class -->
+    <div class="modal-overlay" id="modal-add-class">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Add Class</div><button class="modal-close"
+                    onclick="closeModal('modal-add-class')">×</button>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Class / Section</label><input type="text" id="ac-class"
+                        placeholder="e.g. 10A"></div>
+                <div class="field"><label>Subject</label><input type="text" id="ac-subject"
+                        placeholder="e.g. Mathematics"></div>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Academic Year</label>
+                    <select id="ac-year">
+                        <option>2025-26</option>
+                        <option>2024-25</option>
+                        <option>2023-24</option>
+                    </select>
+                </div>
+                <div class="field"><label>Current Lecture No.</label><input type="text" id="ac-lecture"
+                        placeholder="e.g. 1"></div>
+            </div>
+            <div class="field"><label>Last Taught Topic</label><input type="text" id="ac-last"
+                    placeholder="e.g. Quadratic Equations"></div>
+            <div class="field"><label>Last Taught Date</label><input type="text" id="ac-date"
+                    placeholder="e.g. 18 Mar 2026"></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+                <button class="btn btn-secondary" onclick="closeModal('modal-add-class')">Cancel</button>
+                <button class="btn btn-primary" onclick="addClass()">Save Class</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Record -->
+    <div class="modal-overlay" id="modal-add-record">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Add Lecture Record</div><button class="modal-close"
+                    onclick="closeModal('modal-add-record')">×</button>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Date</label><input type="text" id="rec-date" placeholder="18 Mar 2026"></div>
+                <div class="field"><label>Class</label><select id="rec-class"></select></div>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Subject</label><input type="text" id="rec-subject" placeholder="Mathematics">
+                </div>
+                <div class="field"><label>Lecture No.</label><input type="text" id="rec-lecture" placeholder="12"></div>
+            </div>
+            <div class="field"><label>Topic Taught</label><input type="text" id="rec-topic"
+                    placeholder="e.g. Integration by Parts"></div>
+            <div class="field"><label>Notes</label><textarea id="rec-notes"
+                    placeholder="Additional notes..."></textarea></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+                <button class="btn btn-secondary" onclick="closeModal('modal-add-record')">Cancel</button>
+                <button class="btn btn-primary" onclick="addRecord()">Save Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Exam -->
+    <div class="modal-overlay" id="modal-add-exam">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Add Exam / Paper</div><button class="modal-close"
+                    onclick="closeModal('modal-add-exam')">×</button>
+            </div>
+            <div class="field"><label>Title</label><input type="text" id="ex-title"
+                    placeholder="e.g. Mid-Term Paper 2026"></div>
+            <div class="form-row">
+                <div class="field"><label>Class</label><select id="ex-class"></select></div>
+                <div class="field"><label>Type</label>
+                    <select id="ex-type">
+                        <option>Main Exam</option>
+                        <option>Practice</option>
+                        <option>Unit Test</option>
+                        <option>Assignment</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Date</label><input type="text" id="ex-date" placeholder="20 Mar 2026"></div>
+                <div class="field"><label>Max Marks</label><input type="text" id="ex-marks" placeholder="100"></div>
+            </div>
+            <div class="field"><label>Upload Paper (PDF)</label>
+                <div class="upload-zone" onclick="document.getElementById('ex-file').click()">
+                    📎 Click to attach PDF
+                    <input type="file" id="ex-file" accept=".pdf" style="display:none" onchange="previewExamFile(this)">
+                </div>
+                <div id="ex-file-preview" style="margin-top:6px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+                <button class="btn btn-secondary" onclick="closeModal('modal-add-exam')">Cancel</button>
+                <button class="btn btn-primary" onclick="addExam()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload File -->
+    <div class="modal-overlay" id="modal-upload-file">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Upload PPT / PDF</div><button class="modal-close"
+                    onclick="closeModal('modal-upload-file')">×</button>
+            </div>
+            <div class="field"><label>Title</label><input type="text" id="uf-title" placeholder="e.g. Chapter 3 Slides">
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Class</label><select id="uf-class"></select></div>
+                <div class="field"><label>Type</label>
+                    <select id="uf-type">
+                        <option>PPT</option>
+                        <option>PDF</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field"><label>File</label>
+                <div class="upload-zone" onclick="document.getElementById('uf-file').click()">
+                    📎 Click to upload file
+                    <input type="file" id="uf-file" accept=".pdf,.ppt,.pptx,.doc,.docx" style="display:none"
+                        onchange="previewUploadFile(this)">
+                </div>
+                <div id="uf-file-preview" style="margin-top:6px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+                <button class="btn btn-secondary" onclick="closeModal('modal-upload-file')">Cancel</button>
+                <button class="btn btn-primary" onclick="uploadFile()">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student -->
+    <div class="modal-overlay" id="modal-add-student">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Add Student</div><button class="modal-close"
+                    onclick="closeModal('modal-add-student')">×</button>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Full Name</label><input type="text" id="st-name" placeholder="Student Name">
+                </div>
+                <div class="field"><label>Roll No.</label><input type="text" id="st-roll" placeholder="e.g. 01"></div>
+            </div>
+            <div class="field"><label>Class</label><select id="st-class"></select></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+                <button class="btn btn-secondary" onclick="closeModal('modal-add-student')">Cancel</button>
+                <button class="btn btn-primary" onclick="addStudent()">Save Student</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Assignment -->
+    <div class="modal-overlay" id="modal-add-assignment">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">New Assignment</div><button class="modal-close"
+                    onclick="closeModal('modal-add-assignment')">×</button>
+            </div>
+            <div class="field"><label>Assignment Title</label><input type="text" id="asn-title"
+                    placeholder="e.g. Chapter 5 Exercise"></div>
+            <div class="form-row">
+                <div class="field"><label>Class</label><select id="asn-class"></select></div>
+                <div class="field"><label>Due Date</label><input type="text" id="asn-due" placeholder="25 Mar 2026">
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+                <button class="btn btn-secondary" onclick="closeModal('modal-add-assignment')">Cancel</button>
+                <button class="btn btn-primary" onclick="addAssignment()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA LAYER – localStorage keyed per user
+        // ============================================================
+        let currentUser = null;
+
+        function getKey(k) { return `edu_${currentUser}_${k}`; }
+        function load(k) { return JSON.parse(localStorage.getItem(getKey(k)) || '[]'); }
+        function save(k, v) { localStorage.setItem(getKey(k), JSON.stringify(v)); }
+
+        // Data collections
+        let classes = [], records = [], exams = [], files = [], students = [], todos = [], assignments = [];
+
+        function loadAll() {
+            classes = load('classes');
+            records = load('records');
+            exams = load('exams');
+            files = load('files');
+            students = load('students');
+            todos = load('todos');
+            assignments = load('assignments');
+        }
+        function saveAll() {
+            save('classes', classes);
+            save('records', records);
+            save('exams', exams);
+            save('files', files);
+            save('students', students);
+            save('todos', todos);
+            save('assignments', assignments);
+        }
+
+        // ============================================================
+        // AUTH
+        // ============================================================
+        function switchTab(tab) {
+            document.getElementById('tab-login').style.display = tab === 'login' ? '' : 'none';
+            document.getElementById('tab-register').style.display = tab === 'register' ? '' : 'none';
+            document.querySelectorAll('.auth-tab').forEach((t, i) => {
+                t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+            });
+        }
+
+        function getUsers() { return JSON.parse(localStorage.getItem('edu_users') || '{}'); }
+        function saveUsers(u) { localStorage.setItem('edu_users', JSON.stringify(u)); }
+
+        function doLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            const users = getUsers();
+            if (!users[email] || users[email].pass !== pass) {
+                document.getElementById('login-err').textContent = 'Invalid email or password.'; return;
+            }
+            currentUser = email;
+            localStorage.setItem('edu_session', email);
+            bootApp(users[email].name);
+        }
+
+        function doRegister() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            if (!name || !email || !pass) { document.getElementById('reg-err').textContent = 'All fields required.'; return; }
+            if (pass.length < 6) { document.getElementById('reg-err').textContent = 'Password too short.'; return; }
+            const users = getUsers();
+            if (users[email]) { document.getElementById('reg-err').textContent = 'Email already registered.'; return; }
+            users[email] = { name, pass };
+            saveUsers(users);
+            currentUser = email;
+            localStorage.setItem('edu_session', email);
+            bootApp(name);
+        }
+
+        function doLogout() {
+            localStorage.removeItem('edu_session');
+            currentUser = null;
+            document.getElementById('app').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'flex';
+        }
+
+        function bootApp(name) {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app').style.display = 'flex';
+            document.getElementById('topbar-name').textContent = name;
+            document.getElementById('dash-name').textContent = name.split(' ')[0];
+            const now = new Date();
+            document.getElementById('dash-date').textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            loadAll();
+            refreshAll();
+            navigate('dashboard');
+        }
+
+        // Auto-login
+        window.onload = function () {
+            const sess = localStorage.getItem('edu_session');
+            if (sess) {
+                const users = getUsers();
+                if (users[sess]) { currentUser = sess; bootApp(users[sess].name); }
+            }
+        };
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+        function navigate(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+            if (page === 'dashboard') renderDashboard();
+            if (page === 'classes') renderClassesTable();
+            if (page === 'records') { populateClassSelects(); renderRecordsTable(); }
+            if (page === 'exams') { populateClassSelects(); renderExamsTable(); }
+            if (page === 'files') { populateClassSelects(); renderFilesGrid(); }
+            if (page === 'students') { populateClassSelects(); renderStudentsTable(); }
+            if (page === 'assignments') { populateClassSelects(); renderAssignmentFilters(); loadAssignmentChecklist(); }
+            if (page === 'todo') renderTodos();
+        }
+
+        // ============================================================
+        // MODAL HELPERS
+        // ============================================================
+        function openModal(id) {
+            populateClassSelects();
+            document.getElementById(id).classList.add('open');
+        }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        document.addEventListener('click', e => {
+            if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+        });
+
+        function populateClassSelects() {
+            const selects = ['rec-class', 'ex-class', 'uf-class', 'st-class', 'asn-class',
+                'filter-record-class', 'filter-exam-class', 'filter-file-class', 'filter-student-class', 'filter-assign-class'];
+            selects.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const cur = el.value;
+                el.innerHTML = id.startsWith('filter') ? '<option value="">All Classes</option>' : '<option value="">Select Class</option>';
+                classes.forEach(c => {
+                    const o = document.createElement('option');
+                    o.value = c.id; o.textContent = `${c.name} – ${c.subject}`;
+                    el.appendChild(o);
+                });
+                if (cur) el.value = cur;
+            });
+        }
+
+        // ============================================================
+        // DASHBOARD
+        // ============================================================
+        function renderDashboard() {
+            document.getElementById('stat-classes').textContent = classes.length;
+            document.getElementById('stat-students').textContent = students.length;
+            document.getElementById('stat-files').textContent = files.length;
+            document.getElementById('stat-todos').textContent = todos.filter(t => !t.done).length;
+
+            const cl = document.getElementById('dash-classes-list');
+            if (!classes.length) { cl.innerHTML = '<div class="empty-state"><div class="empty-icon">📚</div>No classes yet</div>'; }
+            else {
+                cl.innerHTML = classes.slice(0, 4).map(c => `
+      <div class="todo-item">
+        <span class="badge badge-blue">${c.name}</span>
+        <span class="todo-text">${c.subject}</span>
+        <span class="badge badge-gray">Lec ${c.lecture}</span>
+      </div>`).join('');
+            }
+
+            const tl = document.getElementById('dash-todo-list');
+            const pending = todos.filter(t => !t.done).slice(0, 4);
+            if (!pending.length) { tl.innerHTML = '<div class="empty-state"><div class="empty-icon">📌</div>All clear!</div>'; }
+            else {
+                tl.innerHTML = pending.map(t => `
+      <div class="todo-item">
+        <input type="checkbox" onchange="toggleTodoById('${t.id}')">
+        <span class="todo-text">${t.text}</span>
+        ${t.due ? `<span class="todo-meta">${t.due}</span>` : ''}
+      </div>`).join('');
+            }
+        }
+
+        // ============================================================
+        // CLASSES
+        // ============================================================
+        function addClass() {
+            const name = document.getElementById('ac-class').value.trim();
+            const subject = document.getElementById('ac-subject').value.trim();
+            if (!name || !subject) return;
+            classes.push({
+                id: uid(), name, subject,
+                year: document.getElementById('ac-year').value,
+                lecture: document.getElementById('ac-lecture').value || '1',
+                lastTopic: document.getElementById('ac-last').value,
+                lastDate: document.getElementById('ac-date').value
+            });
+            saveAll(); closeModal('modal-add-class'); clearFields(['ac-class', 'ac-subject', 'ac-lecture', 'ac-last', 'ac-date']);
+            renderClassesTable();
+        }
+
+        function renderClassesTable() {
+            const yr = document.getElementById('filter-class-year').value;
+            const filtered = classes.filter(c => !yr || c.year === yr);
+            const tb = document.getElementById('classes-tbody');
+            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No classes found.</td></tr>'; return; }
+            tb.innerHTML = filtered.map(c => `
+    <tr>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.subject}</td>
+      <td><span class="badge badge-gray">${c.year}</span></td>
+      <td><span class="badge badge-blue">Lecture ${c.lecture}</span></td>
+      <td>${c.lastDate || '—'}<br><small style="color:var(--muted)">${c.lastTopic || ''}</small></td>
+      <td>${students.filter(s => s.classId === c.id).length}</td>
+      <td>
+        <button class="btn btn-sm btn-secondary" onclick="editLecture('${c.id}')">Update Lecture</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteClass('${c.id}')">Delete</button>
+      </td>
+    </tr>`).join('');
+        }
+
+        function editLecture(id) {
+            const c = classes.find(x => x.id === id);
+            const lec = prompt('Update lecture number:', c.lecture);
+            if (lec === null) return;
+            const topic = prompt('Last taught topic:', c.lastTopic);
+            const date = prompt('Date (e.g. 19 Mar 2026):', c.lastDate);
+            c.lecture = lec; c.lastTopic = topic; c.lastDate = date;
+            saveAll(); renderClassesTable();
+        }
+
+        function deleteClass(id) {
+            if (!confirm('Delete this class?')) return;
+            classes = classes.filter(c => c.id !== id); saveAll(); renderClassesTable();
+        }
+
+        // ============================================================
+        // RECORDS
+        // ============================================================
+        function addRecord() {
+            const classId = document.getElementById('rec-class').value;
+            const topic = document.getElementById('rec-topic').value.trim();
+            if (!classId || !topic) return;
+            records.push({
+                id: uid(), date: document.getElementById('rec-date').value,
+                classId, subject: document.getElementById('rec-subject').value,
+                lecture: document.getElementById('rec-lecture').value,
+                topic, notes: document.getElementById('rec-notes').value
+            });
+            saveAll(); closeModal('modal-add-record'); clearFields(['rec-date', 'rec-subject', 'rec-lecture', 'rec-topic', 'rec-notes']);
+            renderRecordsTable();
+        }
+
+        function renderRecordsTable() {
+            const cf = document.getElementById('filter-record-class').value;
+            const filtered = records.filter(r => !cf || r.classId === cf);
+            const tb = document.getElementById('records-tbody');
+            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">No records found.</td></tr>'; return; }
+            tb.innerHTML = filtered.slice().reverse().map(r => {
+                const cls = classes.find(c => c.id === r.classId);
+                return `<tr>
+      <td>${r.date || '—'}</td>
+      <td>${cls ? cls.name : '—'}</td>
+      <td>${r.subject || (cls ? cls.subject : '—')}</td>
+      <td><span class="badge badge-blue">Lec ${r.lecture}</span></td>
+      <td>${r.topic}</td>
+      <td style="color:var(--muted);font-size:12px;">${r.notes || '—'}</td>
+    </tr>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // EXAMS
+        // ============================================================
+        let examFiles = {};
+
+        function previewExamFile(input) {
+            const f = input.files[0];
+            if (!f) return;
+            const key = 'ef_' + Date.now();
+            examFiles[key] = { name: f.name, size: f.size, url: URL.createObjectURL(f) };
+            document.getElementById('ex-file').dataset.key = key;
+            document.getElementById('ex-file-preview').innerHTML = `<div class="file-item"><span class="file-icon">📄</span><span class="file-name">${f.name}</span><span class="file-size">${(f.size / 1024).toFixed(1)} KB</span></div>`;
+        }
+
+        function addExam() {
+            const classId = document.getElementById('ex-class').value;
+            const title = document.getElementById('ex-title').value.trim();
+            if (!title || !classId) return;
+            const fkey = document.getElementById('ex-file').dataset.key;
+            exams.push({
+                id: uid(), title, classId,
+                type: document.getElementById('ex-type').value,
+                date: document.getElementById('ex-date').value,
+                marks: document.getElementById('ex-marks').value,
+                fileKey: fkey || null
+            });
+            saveAll(); closeModal('modal-add-exam');
+            clearFields(['ex-title', 'ex-date', 'ex-marks']);
+            document.getElementById('ex-file-preview').innerHTML = '';
+            renderExamsTable();
+        }
+
+        function renderExamsTable() {
+            const cf = document.getElementById('filter-exam-class').value;
+            const tf = document.getElementById('filter-exam-type').value;
+            const filtered = exams.filter(e => (!cf || e.classId === cf) && (!tf || e.type === tf));
+            const tb = document.getElementById('exams-tbody');
+            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No exams found.</td></tr>'; return; }
+            tb.innerHTML = filtered.slice().reverse().map(e => {
+                const cls = classes.find(c => c.id === e.classId);
+                const badge = {
+                    'Main Exam': 'badge-red', 'Practice': 'badge-green',
+                    'Unit Test': 'badge-yellow', 'Assignment': 'badge-blue'
+                }[e.type] || 'badge-gray';
+                const fileHtml = e.fileKey && examFiles[e.fileKey]
+                    ? `<a href="${examFiles[e.fileKey].url}" download="${examFiles[e.fileKey].name}" class="btn btn-sm btn-secondary">⬇ Download</a>` : '—';
+                return `<tr>
+      <td><strong>${e.title}</strong></td>
+      <td>${cls ? cls.name : '—'}</td>
+      <td>${cls ? cls.subject : '—'}</td>
+      <td><span class="badge ${badge}">${e.type}</span></td>
+      <td>${e.date || '—'}</td>
+      <td>${e.marks || '—'}</td>
+      <td>${fileHtml}</td>
+    </tr>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // FILES
+        // ============================================================
+        let uploadedFiles = {};
+
+        function previewUploadFile(input) {
+            const f = input.files[0];
+            if (!f) return;
+            const key = 'uf_' + Date.now();
+            uploadedFiles[key] = { name: f.name, size: f.size, url: URL.createObjectURL(f) };
+            document.getElementById('uf-file').dataset.key = key;
+            document.getElementById('uf-file-preview').innerHTML = `<div class="file-item"><span class="file-icon">📎</span><span class="file-name">${f.name}</span><span class="file-size">${(f.size / 1024).toFixed(1)} KB</span></div>`;
+        }
+
+        function uploadFile() {
+            const classId = document.getElementById('uf-class').value;
+            const title = document.getElementById('uf-title').value.trim();
+            if (!title) return;
+            const fkey = document.getElementById('uf-file').dataset.key;
+            files.push({
+                id: uid(), title, classId,
+                type: document.getElementById('uf-type').value,
+                fileKey: fkey || null, date: new Date().toLocaleDateString('en-IN')
+            });
+            saveAll(); closeModal('modal-upload-file');
+            clearFields(['uf-title']);
+            document.getElementById('uf-file-preview').innerHTML = '';
+            renderFilesGrid();
+        }
+
+        function renderFilesGrid() {
+            const cf = document.getElementById('filter-file-class').value;
+            const tf = document.getElementById('filter-file-type').value;
+            const filtered = files.filter(f => (!cf || f.classId === cf) && (!tf || f.type === tf));
+            const grid = document.getElementById('files-grid');
+            if (!filtered.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📁</div>No files uploaded yet</div>'; return; }
+            grid.innerHTML = filtered.slice().reverse().map(f => {
+                const cls = classes.find(c => c.id === f.classId);
+                const icon = f.type === 'PPT' ? '📊' : f.type === 'PDF' ? '📄' : '📎';
+                const badge = f.type === 'PPT' ? 'badge-yellow' : f.type === 'PDF' ? 'badge-red' : 'badge-gray';
+                const fileData = f.fileKey ? uploadedFiles[f.fileKey] : null;
+                return `<div class="card" style="padding:14px;">
+      <div style="font-size:28px;margin-bottom:8px;">${icon}</div>
+      <div style="font-weight:600;font-size:13px;margin-bottom:4px;">${f.title}</div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:8px;">${cls ? cls.name : 'General'} · ${f.date}</div>
+      <span class="badge ${badge}">${f.type}</span>
+      <div style="margin-top:10px;display:flex;gap:6px;">
+        ${fileData ? `<a href="${fileData.url}" download="${fileData.name}" class="btn btn-sm btn-secondary">⬇ Download</a>` : ''}
+        <button class="btn btn-sm btn-danger" onclick="deleteFile('${f.id}')">Delete</button>
+      </div>
+    </div>`;
+            }).join('');
+        }
+
+        function deleteFile(id) {
+            files = files.filter(f => f.id !== id); saveAll(); renderFilesGrid();
+        }
+
+        // ============================================================
+        // STUDENTS
+        // ============================================================
+        function addStudent() {
+            const name = document.getElementById('st-name').value.trim();
+            const classId = document.getElementById('st-class').value;
+            if (!name || !classId) return;
+            students.push({ id: uid(), name, roll: document.getElementById('st-roll').value, classId });
+            saveAll(); closeModal('modal-add-student'); clearFields(['st-name', 'st-roll']);
+            renderStudentsTable();
+        }
+
+        function renderStudentsTable() {
+            const cf = document.getElementById('filter-student-class').value;
+            const filtered = students.filter(s => !cf || s.classId === cf);
+            const tb = document.getElementById('students-tbody');
+            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px;">No students found.</td></tr>'; return; }
+            tb.innerHTML = filtered.map(s => {
+                const cls = classes.find(c => c.id === s.classId);
+                return `<tr>
+      <td>${s.roll || '—'}</td>
+      <td>${s.name}</td>
+      <td>${cls ? cls.name + ' – ' + cls.subject : '—'}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteStudent('${s.id}')">Remove</button></td>
+    </tr>`;
+            }).join('');
+        }
+
+        function deleteStudent(id) {
+            students = students.filter(s => s.id !== id); saveAll(); renderStudentsTable();
+        }
+
+        // ============================================================
+        // ASSIGNMENTS
+        // ============================================================
+        function addAssignment() {
+            const classId = document.getElementById('asn-class').value;
+            const title = document.getElementById('asn-title').value.trim();
+            if (!title || !classId) return;
+            const classStudents = students.filter(s => s.classId === classId);
+            const checklist = {};
+            classStudents.forEach(s => { checklist[s.id] = { submitted: false, checked: false }; });
+            assignments.push({ id: uid(), title, classId, due: document.getElementById('asn-due').value, checklist });
+            saveAll(); closeModal('modal-add-assignment'); clearFields(['asn-title', 'asn-due']);
+            renderAssignmentFilters(); loadAssignmentChecklist();
+        }
+
+        function renderAssignmentFilters() {
+            const cf = document.getElementById('filter-assign-class').value;
+            const sel = document.getElementById('filter-assign-name');
+            const cur = sel.value;
+            sel.innerHTML = '<option value="">Select Assignment</option>';
+            const filtered = assignments.filter(a => !cf || a.classId === cf);
+            filtered.forEach(a => {
+                const o = document.createElement('option');
+                o.value = a.id; o.textContent = a.title;
+                sel.appendChild(o);
+            });
+            if (cur) sel.value = cur;
+        }
+
+        function loadAssignmentChecklist() {
+            renderAssignmentFilters();
+            const aId = document.getElementById('filter-assign-name').value;
+            const cl = document.getElementById('assign-checklist');
+            if (!aId) { cl.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div>Select an assignment to see the checklist</div>'; return; }
+            const asn = assignments.find(a => a.id === aId);
+            if (!asn) return;
+            const classStudents = students.filter(s => s.classId === asn.classId);
+            if (!classStudents.length) { cl.innerHTML = '<div class="empty-state">No students in this class.</div>'; return; }
+            cl.innerHTML = classStudents.map(s => {
+                const row = asn.checklist[s.id] || { submitted: false, checked: false };
+                return `<div class="student-row">
+      <span class="student-name">${s.roll ? s.roll + '. ' : ''}${s.name}</span>
+      <span class="check-col"><input type="checkbox" ${row.submitted ? 'checked' : ''} onchange="updateChecklist('${aId}','${s.id}','submitted',this.checked)" title="Submitted"></span>
+      <span class="check-col"><input type="checkbox" ${row.checked ? 'checked' : ''} onchange="updateChecklist('${aId}','${s.id}','checked',this.checked)" title="Record Checked"></span>
+    </div>`;
+            }).join('');
+        }
+
+        function updateChecklist(aId, sId, field, val) {
+            const asn = assignments.find(a => a.id === aId);
+            if (!asn) return;
+            if (!asn.checklist[sId]) asn.checklist[sId] = { submitted: false, checked: false };
+            asn.checklist[sId][field] = val;
+            saveAll();
+        }
+
+        function exportAssignmentCSV() {
+            const aId = document.getElementById('filter-assign-name').value;
+            if (!aId) return;
+            const asn = assignments.find(a => a.id === aId);
+            if (!asn) return;
+            const classStudents = students.filter(s => s.classId === asn.classId);
+            let csv = 'Roll No,Name,Submitted,Record Checked\n';
+            classStudents.forEach(s => {
+                const row = asn.checklist[s.id] || { submitted: false, checked: false };
+                csv += `${s.roll || ''},${s.name},${row.submitted ? 'Yes' : 'No'},${row.checked ? 'Yes' : 'No'}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${asn.title.replace(/\s/g, '_')}_checklist.csv`;
+            a.click();
+        }
+
+        // ============================================================
+        // TODOS
+        // ============================================================
+        function addTodo() {
+            const text = document.getElementById('todo-input').value.trim();
+            if (!text) return;
+            todos.push({
+                id: uid(), text,
+                priority: document.getElementById('todo-priority').value,
+                due: document.getElementById('todo-due').value,
+                done: false
+            });
+            saveAll(); clearFields(['todo-input', 'todo-due']); renderTodos(); renderDashboard();
+        }
+
+        function toggleTodoById(id) {
+            const t = todos.find(x => x.id === id);
+            if (t) { t.done = !t.done; saveAll(); renderTodos(); renderDashboard(); }
+        }
+
+        function deleteTodo(id) {
+            todos = todos.filter(t => t.id !== id); saveAll(); renderTodos(); renderDashboard();
+        }
+
+        function renderTodos() {
+            const pending = todos.filter(t => !t.done);
+            const done = todos.filter(t => t.done);
+            document.getElementById('todo-count').textContent = pending.length;
+
+            const list = document.getElementById('todo-list');
+            if (!pending.length) { list.innerHTML = '<div class="empty-state" style="padding:16px 0;">All done! 🎉</div>'; }
+            else {
+                list.innerHTML = pending.map(t => {
+                    const pb = { high: 'badge-red', normal: 'badge-blue', low: 'badge-gray' }[t.priority];
+                    return `<div class="todo-item">
+        <input type="checkbox" onchange="toggleTodoById('${t.id}')">
+        <span class="todo-text">${t.text}</span>
+        <span class="badge ${pb}">${t.priority}</span>
+        ${t.due ? `<span class="todo-meta">${t.due}</span>` : ''}
+        <button class="btn btn-sm" style="padding:2px 6px;background:none;border:none;cursor:pointer;color:var(--muted);" onclick="deleteTodo('${t.id}')">✕</button>
+      </div>`;
+                }).join('');
+            }
+
+            const dlist = document.getElementById('todo-done-list');
+            if (!done.length) { dlist.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:8px 0;">No completed tasks yet.</div>'; }
+            else {
+                dlist.innerHTML = done.map(t => `
+      <div class="todo-item">
+        <input type="checkbox" checked onchange="toggleTodoById('${t.id}')">
+        <span class="todo-text done">${t.text}</span>
+        <button class="btn btn-sm" style="padding:2px 6px;background:none;border:none;cursor:pointer;color:var(--muted);" onclick="deleteTodo('${t.id}')">✕</button>
+      </div>`).join('');
+            }
+        }
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        function uid() { return Math.random().toString(36).substr(2, 9); }
+        function clearFields(ids) { ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); }
+        function refreshAll() { renderDashboard(); }
+    </script>
+</body>
+
+</html>
