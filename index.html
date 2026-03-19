@@ -3,37 +3,44 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>EduDesk – Teacher Portal</title>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
         rel="stylesheet">
     <style>
         :root {
             --bg: #ffffff;
-            --surface: #f7f7f6;
-            --border: #e8e8e6;
-            --text: #1a1a1a;
-            --muted: #888880;
+            --surface: #f5f5f4;
+            --border: #e7e7e5;
+            --text: #18181b;
+            --muted: #78716c;
             --accent: #2563eb;
-            --accent-soft: #eff4ff;
+            --accent-soft: #eff6ff;
+            --accent-border: #bfdbfe;
             --green: #16a34a;
             --green-soft: #f0fdf4;
             --red: #dc2626;
             --red-soft: #fef2f2;
-            --yellow: #d97706;
+            --yellow: #b45309;
             --yellow-soft: #fffbeb;
-            --radius: 10px;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --purple: #7c3aed;
+            --purple-soft: #f5f3ff;
+            --r: 10px;
+            --topbar-h: 52px;
+            --bottom-h: 58px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        html,
         body {
+            height: 100%;
             font-family: 'DM Sans', sans-serif;
             background: var(--bg);
             color: var(--text);
@@ -41,29 +48,39 @@
             line-height: 1.5;
         }
 
-        /* ---- AUTH ---- */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px
+        }
+
+        /* AUTH */
         #auth-screen {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--bg);
+            padding: 20px;
         }
 
         .auth-box {
-            width: 360px;
-            padding: 40px 36px;
+            width: 100%;
+            max-width: 360px;
+            padding: 32px 28px;
             border: 1px solid var(--border);
-            border-radius: 16px;
-            background: #fff;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border-radius: 18px;
+            box-shadow: 0 4px 32px rgba(0, 0, 0, .07);
         }
 
         .auth-logo {
             font-size: 22px;
             font-weight: 600;
-            letter-spacing: -0.5px;
-            margin-bottom: 6px;
+            letter-spacing: -.5px;
+            margin-bottom: 4px;
         }
 
         .auth-logo span {
@@ -73,28 +90,27 @@
         .auth-sub {
             color: var(--muted);
             font-size: 13px;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .auth-tabs {
             display: flex;
-            gap: 0;
-            margin-bottom: 22px;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 9px;
             overflow: hidden;
+            margin-bottom: 20px;
         }
 
         .auth-tab {
             flex: 1;
-            padding: 8px;
+            padding: 9px;
             text-align: center;
             cursor: pointer;
             font-size: 13px;
             font-weight: 500;
             color: var(--muted);
             background: var(--surface);
-            transition: all .15s;
+            transition: .15s;
         }
 
         .auth-tab.active {
@@ -102,41 +118,63 @@
             color: var(--text);
         }
 
-        label {
-            display: block;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--muted);
-            margin-bottom: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+        .field {
+            margin-bottom: 12px;
         }
 
-        .field {
-            margin-bottom: 14px;
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
         }
 
         input[type=text],
         input[type=email],
-        input[type=password] {
+        input[type=password],
+        input[type=date],
+        input[type=number],
+        select,
+        textarea {
             width: 100%;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
             font-family: inherit;
             font-size: 14px;
             outline: none;
             transition: border-color .15s;
-            background: var(--bg);
+            background: #fff;
+            color: var(--text);
+            -webkit-appearance: none;
+            appearance: none;
         }
 
-        input:focus {
+        input:focus,
+        select:focus,
+        textarea:focus {
             border-color: var(--accent);
         }
 
+        textarea {
+            resize: vertical;
+            min-height: 68px;
+        }
+
+        .err {
+            color: var(--red);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* BUTTONS */
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             padding: 9px 16px;
             border-radius: 8px;
@@ -145,7 +183,9 @@
             font-family: inherit;
             font-size: 13px;
             font-weight: 500;
-            transition: all .15s;
+            transition: .15s;
+            text-decoration: none;
+            white-space: nowrap;
         }
 
         .btn-primary {
@@ -153,7 +193,7 @@
             color: #fff;
         }
 
-        .btn-primary:hover {
+        .btn-primary:active {
             background: #1d4ed8;
         }
 
@@ -163,18 +203,18 @@
             border: 1px solid var(--border);
         }
 
-        .btn-secondary:hover {
+        .btn-secondary:active {
             background: var(--border);
         }
 
         .btn-full {
             width: 100%;
-            justify-content: center;
         }
 
         .btn-sm {
             padding: 5px 10px;
             font-size: 12px;
+            border-radius: 7px;
         }
 
         .btn-danger {
@@ -189,88 +229,144 @@
             border: 1px solid #bbf7d0;
         }
 
-        /* ---- APP SHELL ---- */
+        /* APP */
         #app {
             display: none;
-            min-height: 100vh;
             flex-direction: column;
+            min-height: 100vh;
         }
 
+        /* TOPBAR */
         .topbar {
-            height: 52px;
+            height: var(--topbar-h);
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            padding: 0 20px;
-            gap: 16px;
+            padding: 0 14px;
+            gap: 10px;
             position: sticky;
             top: 0;
             background: #fff;
-            z-index: 100;
+            z-index: 200;
         }
 
         .topbar-logo {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 600;
-            letter-spacing: -0.5px;
+            letter-spacing: -.5px;
+            flex: 1;
         }
 
         .topbar-logo span {
             color: var(--accent);
         }
 
-        .topbar-spacer {
-            flex: 1;
-        }
-
-        .topbar-user {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .topbar-user strong {
-            color: var(--text);
-        }
-
-        .layout {
-            display: flex;
-            flex: 1;
-        }
-
-        /* ---- SIDEBAR ---- */
-        .sidebar {
-            width: 200px;
-            border-right: 1px solid var(--border);
-            padding: 16px 10px;
-            flex-shrink: 0;
+        .hamburger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
             display: flex;
             flex-direction: column;
-            gap: 2px;
-            min-height: calc(100vh - 52px);
+            gap: 4px;
+            border-radius: 8px;
         }
 
-        .nav-label {
-            font-size: 10px;
+        .hamburger:active {
+            background: var(--surface);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+        }
+
+        /* DRAWER */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .3);
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 268px;
+            background: #fff;
+            z-index: 301;
+            transform: translateX(-100%);
+            transition: transform .22s cubic-bezier(.4, 0, .2, 1);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+        }
+
+        .drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-top {
+            padding: 18px 14px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .drawer-logo {
+            font-size: 18px;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: -.4px;
+        }
+
+        .drawer-logo span {
+            color: var(--accent);
+        }
+
+        .drawer-user {
+            font-size: 12px;
             color: var(--muted);
-            padding: 10px 8px 4px;
+            margin-top: 2px;
+        }
+
+        .nav-sec {
+            padding: 8px 8px 2px;
+        }
+
+        .nav-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            color: var(--muted);
+            padding: 8px 8px 3px;
         }
 
         .nav-item {
             display: flex;
             align-items: center;
             gap: 9px;
-            padding: 8px 10px;
-            border-radius: 7px;
+            padding: 9px 10px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 13px;
             color: var(--text);
-            font-weight: 400;
-            transition: all .12s;
+            transition: .12s;
         }
 
+        .nav-item:active,
         .nav-item:hover {
             background: var(--surface);
         }
@@ -281,17 +377,41 @@
             font-weight: 500;
         }
 
-        .nav-item .icon {
-            width: 16px;
-            text-align: center;
+        .nav-icon {
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
             font-size: 14px;
+            background: var(--surface);
         }
 
-        /* ---- MAIN ---- */
+        .nav-item.active .nav-icon {
+            background: var(--accent-soft);
+        }
+
+        .drawer-foot {
+            padding: 12px 14px;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        /* MAIN */
         .main {
             flex: 1;
-            padding: 24px;
-            overflow: auto;
+            padding: 14px;
+            padding-bottom: calc(var(--bottom-h) + 16px);
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media(min-width:700px) {
+            .main {
+                padding: 24px;
+            }
         }
 
         .page {
@@ -302,91 +422,229 @@
             display: block;
         }
 
-        /* ---- PAGE HEADER ---- */
-        .page-header {
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--bottom-h);
+            background: #fff;
+            border-top: 1px solid var(--border);
             display: flex;
             align-items: center;
+            z-index: 200;
+        }
+
+        @media(min-width:700px) {
+            .bottom-nav {
+                display: none;
+            }
+
+            .main {
+                padding-bottom: 24px;
+            }
+        }
+
+        .bn-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            padding: 7px 4px;
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .bn-item.active {
+            color: var(--accent);
+        }
+
+        .bn-icon {
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            display: flex;
+            align-items: flex-start;
             justify-content: space-between;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
+            gap: 8px;
         }
 
         .page-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 600;
-            letter-spacing: -0.3px;
+            letter-spacing: -.3px;
         }
 
         .page-sub {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--muted);
             margin-top: 2px;
         }
 
-        /* ---- CARDS / GRID ---- */
-        .grid-2 {
+        /* STAT TILES */
+        .stat-tiles {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            margin-bottom: 14px;
         }
 
-        .grid-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 14px;
+        @media(min-width:480px) {
+            .stat-tiles {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
 
+        .stat-tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 12px 14px;
+        }
+
+        .stat-num {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        /* QUICK ACTIONS */
+        .actions-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 9px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        @media(min-width:420px) {
+            .action-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media(min-width:600px) {
+            .action-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 11px 6px;
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            cursor: pointer;
+            background: #fff;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text);
+            transition: .12s;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .action-btn:active {
+            background: var(--surface);
+        }
+
+        .action-icon {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        /* CARD */
         .card {
             background: #fff;
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
+            border-radius: var(--r);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
         }
 
         .card-title {
             font-size: 13px;
             font-weight: 600;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
         }
 
-        /* ---- TABLE ---- */
+        .card-pad {
+            padding: 14px;
+        }
+
+        /* TABLE */
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
             font-size: 13px;
+            min-width: 380px;
         }
 
         th {
             text-align: left;
-            padding: 8px 10px;
-            font-size: 11px;
-            font-weight: 600;
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: .5px;
             color: var(--muted);
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
         }
 
         td {
-            padding: 9px 10px;
+            padding: 9px 12px;
             border-bottom: 1px solid var(--border);
+            vertical-align: middle;
         }
 
         tr:last-child td {
             border-bottom: none;
         }
 
-        tr:hover td {
-            background: var(--surface);
-        }
-
-        /* ---- BADGE ---- */
+        /* BADGE */
         .badge {
             display: inline-flex;
             align-items: center;
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 500;
@@ -417,50 +675,33 @@
             color: var(--muted);
         }
 
-        /* ---- FORM ---- */
+        .badge-purple {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        /* FORM */
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
-        select {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 13px;
-            outline: none;
-            background: #fff;
-            color: var(--text);
-        }
-
-        select:focus {
-            border-color: var(--accent);
-        }
-
-        textarea {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 13px;
-            outline: none;
-            resize: vertical;
-            min-height: 70px;
-        }
-
-        /* ---- MODAL ---- */
+        /* MODAL */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.25);
-            z-index: 200;
-            align-items: center;
+            background: rgba(0, 0, 0, .3);
+            z-index: 400;
+            align-items: flex-end;
             justify-content: center;
+        }
+
+        @media(min-width:580px) {
+            .modal-overlay {
+                align-items: center;
+            }
         }
 
         .modal-overlay.open {
@@ -469,23 +710,45 @@
 
         .modal {
             background: #fff;
-            border-radius: 14px;
-            padding: 24px;
-            width: 480px;
-            max-height: 90vh;
+            border-radius: 18px 18px 0 0;
+            padding: 20px;
+            width: 100%;
+            max-height: 92vh;
             overflow-y: auto;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 -4px 40px rgba(0, 0, 0, .12);
+        }
+
+        @media(min-width:580px) {
+            .modal {
+                border-radius: 16px;
+                max-width: 480px;
+                max-height: 88vh;
+            }
+        }
+
+        .modal-handle {
+            width: 36px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            margin: 0 auto 14px;
+        }
+
+        @media(min-width:580px) {
+            .modal-handle {
+                display: none;
+            }
         }
 
         .modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .modal-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
         }
 
@@ -493,44 +756,48 @@
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 20px;
+            font-size: 22px;
             color: var(--muted);
-            line-height: 1;
+            padding: 2px 6px;
         }
 
-        /* ---- STAT TILES ---- */
-        .stat-tiles {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
+        .modal-footer {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 16px;
         }
 
-        .stat-tile {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px 16px;
+        /* FILTER */
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
         }
 
-        .stat-num {
-            font-size: 24px;
-            font-weight: 600;
-            letter-spacing: -1px;
+        .filter-row select,
+        .filter-row input {
+            flex: 1;
+            min-width: 130px;
         }
 
-        .stat-label {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 2px;
+        /* TODO */
+        .todo-add-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
-        /* ---- TODO ---- */
+        .todo-add-row input {
+            flex: 1;
+        }
+
         .todo-item {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 0;
+            gap: 9px;
+            padding: 9px 14px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -538,186 +805,290 @@
             border-bottom: none;
         }
 
-        .todo-item input[type=checkbox] {
-            width: 15px;
-            height: 15px;
+        .t-check {
+            width: 17px;
+            height: 17px;
             accent-color: var(--accent);
             cursor: pointer;
+            flex-shrink: 0;
         }
 
-        .todo-text {
+        .t-text {
             flex: 1;
             font-size: 13px;
         }
 
-        .todo-text.done {
+        .t-text.done {
             text-decoration: line-through;
             color: var(--muted);
         }
 
-        .todo-meta {
+        .t-meta {
             font-size: 11px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .t-del {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 15px;
+            padding: 0 2px;
+        }
+
+        /* STUDENT / CHECKLIST ROWS */
+        .s-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .s-row:last-child {
+            border-bottom: none;
+        }
+
+        .s-name {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .s-col {
+            width: 66px;
+            text-align: center;
+        }
+
+        .s-col input {
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ATT HEADER */
+        .list-header {
+            display: flex;
+            gap: 8px;
+            padding: 9px 14px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
             color: var(--muted);
         }
 
-        /* ---- FILE UPLOAD ---- */
+        /* FILE GRID */
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media(min-width:480px) {
+            .file-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .file-card {
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 12px;
+            background: #fff;
+        }
+
+        .file-card-icon {
+            font-size: 26px;
+            margin-bottom: 7px;
+        }
+
+        .file-card-name {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 3px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-card-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .file-card-acts {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        /* UPLOAD ZONE */
         .upload-zone {
             border: 2px dashed var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
+            border-radius: var(--r);
+            padding: 16px;
             text-align: center;
             color: var(--muted);
             font-size: 13px;
             cursor: pointer;
-            transition: all .15s;
+            transition: .15s;
         }
 
-        .upload-zone:hover {
+        .upload-zone:active {
             border-color: var(--accent);
             color: var(--accent);
             background: var(--accent-soft);
         }
 
-        .file-item {
+        /* SYLLABUS */
+        .syl-item {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 6px;
-        }
-
-        .file-icon {
-            font-size: 18px;
-        }
-
-        .file-name {
-            flex: 1;
-            font-size: 13px;
-            font-weight: 500;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .file-size {
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        /* ---- CHECK LIST ---- */
-        .student-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 7px 0;
+            gap: 9px;
+            padding: 9px 14px;
             border-bottom: 1px solid var(--border);
         }
 
-        .student-row:last-child {
+        .syl-item:last-child {
             border-bottom: none;
         }
 
-        .student-name {
+        .syl-topic {
             flex: 1;
             font-size: 13px;
         }
 
-        .check-col {
-            width: 70px;
-            text-align: center;
+        /* TIMETABLE */
+        .tt-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
-        .check-col input[type=checkbox] {
-            accent-color: var(--accent);
-            width: 14px;
-            height: 14px;
+        .tt-grid {
+            display: grid;
+            grid-template-columns: 46px repeat(6, 1fr);
+            gap: 3px;
+            min-width: 380px;
         }
 
-        /* ---- SECTION DIVIDER ---- */
-        .section-gap {
-            margin-bottom: 16px;
-        }
-
-        .divider {
-            height: 1px;
-            background: var(--border);
-            margin: 16px 0;
-        }
-
-        /* ---- QUICK BUTTONS ---- */
-        .quick-btns {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .quick-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 10px 14px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            cursor: pointer;
-            background: #fff;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text);
-            transition: all .12s;
-        }
-
-        .quick-btn:hover {
+        .tt-head {
             background: var(--surface);
-            border-color: #ccc;
-        }
-
-        .quick-btn .qb-icon {
-            font-size: 16px;
-        }
-
-        .qb-active {
-            background: var(--accent-soft);
-            border-color: #bcd0fb;
-            color: var(--accent);
-        }
-
-        /* ---- FILTER ROW ---- */
-        .filter-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-        }
-
-        .filter-row select {
-            width: auto;
-        }
-
-        .filter-row input[type=text] {
-            width: 200px;
-        }
-
-        .empty-state {
+            border-radius: 5px;
+            padding: 5px 3px;
             text-align: center;
-            padding: 40px 20px;
+            font-weight: 700;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .tt-cell {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 3px;
+            text-align: center;
+            min-height: 42px;
+            cursor: pointer;
+            font-size: 10px;
+            background: #fff;
+            transition: .12s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tt-cell:active {
+            background: var(--accent-soft);
+        }
+
+        .tt-cell.filled {
+            background: var(--accent-soft);
+            border-color: var(--accent-border);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .tt-time {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        /* PROGRESS */
+        .prog-bar {
+            height: 5px;
+            background: var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .prog-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 6px;
+            transition: width .3s;
+        }
+
+        /* NOTICE */
+        .notice-item {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .notice-item:last-child {
+            border-bottom: none;
+        }
+
+        .notice-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .notice-body {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .notice-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* EMPTY */
+        .empty {
+            text-align: center;
+            padding: 28px 20px;
             color: var(--muted);
         }
 
         .empty-icon {
-            font-size: 32px;
-            margin-bottom: 8px;
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        /* SUMMARY INLINE */
+        .summary-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 13px;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- ===== AUTH SCREEN ===== -->
+    <!-- AUTH -->
     <div id="auth-screen">
         <div class="auth-box">
             <div class="auth-logo">Edu<span>Desk</span></div>
@@ -726,1105 +1097,1137 @@
                 <div class="auth-tab active" onclick="switchTab('login')">Sign In</div>
                 <div class="auth-tab" onclick="switchTab('register')">Register</div>
             </div>
-
-            <!-- Login -->
             <div id="tab-login">
-                <div class="field"><label>Email</label><input type="email" id="login-email"
-                        placeholder="you@school.edu"></div>
-                <div class="field"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••">
-                </div>
+                <div class="field"><label>Email</label><input type="email" id="l-email" placeholder="you@school.edu"
+                        autocomplete="email"></div>
+                <div class="field"><label>Password</label><input type="password" id="l-pass" placeholder="••••••••"
+                        autocomplete="current-password"></div>
                 <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In</button>
-                <div id="login-err" style="color:var(--red);font-size:12px;margin-top:8px;"></div>
+                <div class="err" id="l-err"></div>
             </div>
-
-            <!-- Register -->
             <div id="tab-register" style="display:none">
-                <div class="field"><label>Full Name</label><input type="text" id="reg-name"
+                <div class="field"><label>Full Name</label><input type="text" id="r-name"
                         placeholder="Ms. Priya Sharma"></div>
-                <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="you@school.edu">
+                <div class="field"><label>Email</label><input type="email" id="r-email" placeholder="you@school.edu">
                 </div>
-                <div class="field"><label>Password</label><input type="password" id="reg-pass"
+                <div class="field"><label>Password</label><input type="password" id="r-pass"
                         placeholder="Min. 6 characters"></div>
-                <div class="field"><label>School</label><input type="text" id="reg-school"
+                <div class="field"><label>School</label><input type="text" id="r-school"
                         placeholder="Delhi Public School"></div>
                 <button class="btn btn-primary btn-full" onclick="doRegister()">Create Account</button>
-                <div id="reg-err" style="color:var(--red);font-size:12px;margin-top:8px;"></div>
+                <div class="err" id="r-err"></div>
             </div>
         </div>
     </div>
 
-    <!-- ===== APP ===== -->
+    <!-- APP -->
     <div id="app">
-        <!-- Topbar -->
         <div class="topbar">
+            <button class="hamburger" onclick="openDrawer()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
             <div class="topbar-logo">Edu<span>Desk</span></div>
-            <div class="topbar-spacer"></div>
-            <div class="topbar-user">Logged in as <strong id="topbar-name"></strong></div>
             <button class="btn btn-secondary btn-sm" onclick="doLogout()">Sign Out</button>
         </div>
 
-        <div class="layout">
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <div class="nav-label">Overview</div>
-                <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span
-                        class="icon">🏠</span> Dashboard</div>
-                <div class="nav-label">Classes</div>
-                <div class="nav-item" data-page="classes" onclick="navigate('classes')"><span class="icon">📚</span> My
+        <div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+        <div class="drawer" id="drawer">
+            <div class="drawer-top">
+                <div class="drawer-logo">Edu<span>Desk</span></div>
+                <div class="drawer-user" id="drawer-user"></div>
+            </div>
+            <div class="nav-sec">
+                <div class="nav-lbl">Overview</div>
+                <div class="nav-item active" data-page="dashboard" onclick="go('dashboard')"><span
+                        class="nav-icon">🏠</span>Dashboard</div>
+            </div>
+            <div class="nav-sec">
+                <div class="nav-lbl">Classes</div>
+                <div class="nav-item" data-page="classes" onclick="go('classes')"><span class="nav-icon">📚</span>My
                     Classes</div>
-                <div class="nav-item" data-page="records" onclick="navigate('records')"><span class="icon">📋</span>
-                    Records</div>
-                <div class="nav-item" data-page="exams" onclick="navigate('exams')"><span class="icon">📝</span> Exams &
-                    Papers</div>
-                <div class="nav-label">Materials</div>
-                <div class="nav-item" data-page="files" onclick="navigate('files')"><span class="icon">📁</span> PPTs &
+                <div class="nav-item" data-page="records" onclick="go('records')"><span
+                        class="nav-icon">📋</span>Lecture Records</div>
+                <div class="nav-item" data-page="syllabus" onclick="go('syllabus')"><span
+                        class="nav-icon">📖</span>Syllabus Tracker</div>
+                <div class="nav-item" data-page="timetable" onclick="go('timetable')"><span
+                        class="nav-icon">📅</span>Timetable</div>
+            </div>
+            <div class="nav-sec">
+                <div class="nav-lbl">Exams &amp; Marks</div>
+                <div class="nav-item" data-page="exams" onclick="go('exams')"><span class="nav-icon">📝</span>Exams
+                    &amp; Papers</div>
+                <div class="nav-item" data-page="marks" onclick="go('marks')"><span class="nav-icon">📊</span>Marks
+                    &amp; Grades</div>
+            </div>
+            <div class="nav-sec">
+                <div class="nav-lbl">Students</div>
+                <div class="nav-item" data-page="students" onclick="go('students')"><span
+                        class="nav-icon">👥</span>Student Lists</div>
+                <div class="nav-item" data-page="attendance" onclick="go('attendance')"><span
+                        class="nav-icon">✔️</span>Attendance</div>
+                <div class="nav-item" data-page="assignments" onclick="go('assignments')"><span
+                        class="nav-icon">📌</span>Assignments</div>
+            </div>
+            <div class="nav-sec">
+                <div class="nav-lbl">Materials</div>
+                <div class="nav-item" data-page="files" onclick="go('files')"><span class="nav-icon">📁</span>PPTs &amp;
                     PDFs</div>
-                <div class="nav-label">Students</div>
-                <div class="nav-item" data-page="students" onclick="navigate('students')"><span class="icon">👥</span>
-                    Student Lists</div>
-                <div class="nav-item" data-page="assignments" onclick="navigate('assignments')"><span
-                        class="icon">✅</span> Assignments</div>
-                <div class="nav-label">Tools</div>
-                <div class="nav-item" data-page="todo" onclick="navigate('todo')"><span class="icon">📌</span> To-Do
-                    List</div>
+                <div class="nav-item" data-page="notices" onclick="go('notices')"><span class="nav-icon">📢</span>Notice
+                    Board</div>
+            </div>
+            <div class="nav-sec">
+                <div class="nav-lbl">Tools</div>
+                <div class="nav-item" data-page="todo" onclick="go('todo')"><span class="nav-icon">✅</span>To-Do List
+                </div>
+            </div>
+            <div class="drawer-foot">
+                <button class="btn btn-secondary btn-full btn-sm" onclick="doLogout()">Sign Out</button>
+            </div>
+        </div>
+
+        <div class="main">
+
+            <!-- DASHBOARD -->
+            <div id="page-dashboard" class="page active">
+                <div style="margin-bottom:14px">
+                    <div class="page-title" id="dash-greet">Welcome 👋</div>
+                    <div class="page-sub" id="dash-date"></div>
+                </div>
+                <div class="stat-tiles">
+                    <div class="stat-tile">
+                        <div class="stat-num" id="s-cls">0</div>
+                        <div class="stat-lbl">Classes</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-num" id="s-stu">0</div>
+                        <div class="stat-lbl">Students</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-num" id="s-fil">0</div>
+                        <div class="stat-lbl">Files</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-num" id="s-tod">0</div>
+                        <div class="stat-lbl">Pending</div>
+                    </div>
+                </div>
+                <div class="actions-lbl">Quick Actions</div>
+                <div class="action-grid">
+                    <button class="action-btn" onclick="openM('m-add-class')"><span class="action-icon">➕</span>Add
+                        Class</button>
+                    <button class="action-btn" onclick="openM('m-add-student')"><span class="action-icon">👤</span>Add
+                        Student</button>
+                    <button class="action-btn" onclick="go('attendance')"><span
+                            class="action-icon">✔️</span>Attendance</button>
+                    <button class="action-btn" onclick="go('marks')"><span class="action-icon">📊</span>Marks</button>
+                    <button class="action-btn" onclick="openM('m-upload-file')"><span
+                            class="action-icon">📁</span>Upload File</button>
+                    <button class="action-btn" onclick="openM('m-add-exam')"><span class="action-icon">📝</span>Add
+                        Exam</button>
+                    <button class="action-btn" onclick="go('syllabus')"><span
+                            class="action-icon">📖</span>Syllabus</button>
+                    <button class="action-btn" onclick="go('todo')"><span class="action-icon">✅</span>To-Do</button>
+                    <button class="action-btn" onclick="go('timetable')"><span
+                            class="action-icon">📅</span>Timetable</button>
+                    <button class="action-btn" onclick="openM('m-add-notice')"><span
+                            class="action-icon">📢</span>Notice</button>
+                    <button class="action-btn" onclick="go('records')"><span
+                            class="action-icon">📋</span>Records</button>
+                    <button class="action-btn" onclick="openM('m-add-assignment')"><span
+                            class="action-icon">📌</span>Assignment</button>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Classes</div>
+                        </div>
+                        <div id="d-cls"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Tasks</div>
+                        </div>
+                        <div id="d-tod"></div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Main Content -->
-            <div class="main">
-
-                <!-- ====== DASHBOARD ====== -->
-                <div id="page-dashboard" class="page active">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">Good morning, <span id="dash-name"></span> 👋</div>
-                            <div class="page-sub" id="dash-date"></div>
-                        </div>
+            <!-- CLASSES -->
+            <div id="page-classes" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">My Classes</div>
+                        <div class="page-sub">Lecture progress</div>
                     </div>
-
-                    <div class="stat-tiles">
-                        <div class="stat-tile">
-                            <div class="stat-num" id="stat-classes">0</div>
-                            <div class="stat-label">Classes</div>
-                        </div>
-                        <div class="stat-tile">
-                            <div class="stat-num" id="stat-students">0</div>
-                            <div class="stat-label">Students</div>
-                        </div>
-                        <div class="stat-tile">
-                            <div class="stat-num" id="stat-files">0</div>
-                            <div class="stat-label">Files</div>
-                        </div>
-                        <div class="stat-tile">
-                            <div class="stat-num" id="stat-todos">0</div>
-                            <div class="stat-label">Pending Tasks</div>
-                        </div>
-                    </div>
-
-                    <div class="quick-btns">
-                        <button class="quick-btn" onclick="navigate('classes')"><span class="qb-icon">📚</span> My
-                            Classes</button>
-                        <button class="quick-btn" onclick="navigate('exams')"><span class="qb-icon">📝</span> Exams &
-                            Papers</button>
-                        <button class="quick-btn" onclick="navigate('files')"><span class="qb-icon">📁</span> Upload
-                            Files</button>
-                        <button class="quick-btn" onclick="navigate('students')"><span class="qb-icon">👥</span> Student
-                            Lists</button>
-                        <button class="quick-btn" onclick="navigate('assignments')"><span class="qb-icon">✅</span>
-                            Assignments</button>
-                        <button class="quick-btn" onclick="navigate('todo')"><span class="qb-icon">📌</span> To-Do
-                            List</button>
-                        <button class="quick-btn" onclick="openModal('modal-add-class')"><span class="qb-icon">➕</span>
-                            Add Class</button>
-                        <button class="quick-btn" onclick="openModal('modal-add-student')"><span
-                                class="qb-icon">👤</span> Add Student</button>
-                    </div>
-
-                    <div class="grid-2">
-                        <div class="card">
-                            <div class="card-title">Recent Classes <button class="btn btn-sm btn-secondary"
-                                    onclick="navigate('classes')">View all</button></div>
-                            <div id="dash-classes-list">
-                                <div class="empty-state">
-                                    <div class="empty-icon">📚</div>No classes yet
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Pending To-Dos <button class="btn btn-sm btn-secondary"
-                                    onclick="navigate('todo')">View all</button></div>
-                            <div id="dash-todo-list">
-                                <div class="empty-state">
-                                    <div class="empty-icon">📌</div>No tasks yet
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-add-class')">+ Add</button>
                 </div>
-
-                <!-- ====== CLASSES ====== -->
-                <div id="page-classes" class="page">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">My Classes</div>
-                            <div class="page-sub">Manage your class records and lecture progress</div>
-                        </div>
-                        <button class="btn btn-primary" onclick="openModal('modal-add-class')">+ Add Class</button>
-                    </div>
-                    <div class="filter-row">
-                        <select id="filter-class-year" onchange="renderClassesTable()">
-                            <option value="">All Years</option>
-                            <option>2023-24</option>
-                            <option>2024-25</option>
-                            <option>2025-26</option>
-                        </select>
-                    </div>
-                    <div class="card">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Class / Section</th>
-                                    <th>Subject</th>
-                                    <th>Year</th>
-                                    <th>Lecture No.</th>
-                                    <th>Last Taught</th>
-                                    <th>Students</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="classes-tbody"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ====== RECORDS ====== -->
-                <div id="page-records" class="page">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">Class Records</div>
-                            <div class="page-sub">Track what was taught in each class</div>
-                        </div>
-                        <button class="btn btn-primary" onclick="openModal('modal-add-record')">+ Add Record</button>
-                    </div>
-                    <div class="filter-row">
-                        <select id="filter-record-class" onchange="renderRecordsTable()">
-                            <option value="">All Classes</option>
-                        </select>
-                    </div>
-                    <div class="card">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Class</th>
-                                    <th>Subject</th>
-                                    <th>Lecture No.</th>
-                                    <th>Topic Taught</th>
-                                    <th>Notes</th>
-                                </tr>
-                            </thead>
-                            <tbody id="records-tbody"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ====== EXAMS ====== -->
-                <div id="page-exams" class="page">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">Exams & Papers</div>
-                            <div class="page-sub">Organise question papers, practice sets and main exams</div>
-                        </div>
-                        <button class="btn btn-primary" onclick="openModal('modal-add-exam')">+ Add Exam</button>
-                    </div>
-                    <div class="filter-row">
-                        <select id="filter-exam-class" onchange="renderExamsTable()">
-                            <option value="">All Classes</option>
-                        </select>
-                        <select id="filter-exam-type" onchange="renderExamsTable()">
-                            <option value="">All Types</option>
-                            <option>Main Exam</option>
-                            <option>Practice</option>
-                            <option>Unit Test</option>
-                            <option>Assignment</option>
-                        </select>
-                    </div>
-                    <div class="card">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Class</th>
-                                    <th>Subject</th>
-                                    <th>Type</th>
-                                    <th>Date</th>
-                                    <th>Max Marks</th>
-                                    <th>File</th>
-                                </tr>
-                            </thead>
-                            <tbody id="exams-tbody"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ====== FILES ====== -->
-                <div id="page-files" class="page">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">PPTs & PDFs</div>
-                            <div class="page-sub">Upload and organise your teaching materials</div>
-                        </div>
-                        <button class="btn btn-primary" onclick="openModal('modal-upload-file')">+ Upload File</button>
-                    </div>
-                    <div class="filter-row">
-                        <select id="filter-file-class" onchange="renderFilesGrid()">
-                            <option value="">All Classes</option>
-                        </select>
-                        <select id="filter-file-type" onchange="renderFilesGrid()">
-                            <option value="">All Types</option>
-                            <option>PPT</option>
-                            <option>PDF</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div id="files-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
-                </div>
-
-                <!-- ====== STUDENTS ====== -->
-                <div id="page-students" class="page">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">Student Lists</div>
-                            <div class="page-sub">View and manage students per class</div>
-                        </div>
-                        <button class="btn btn-primary" onclick="openModal('modal-add-student')">+ Add Student</button>
-                    </div>
-                    <div class="filter-row">
-                        <select id="filter-student-class" onchange="renderStudentsTable()">
-                            <option value="">All Classes</option>
-                        </select>
-                    </div>
-                    <div class="card">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Roll No.</th>
-                                    <th>Name</th>
-                                    <th>Class</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="students-tbody"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ====== ASSIGNMENTS ====== -->
-                <div id="page-assignments" class="page">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">Assignment Submissions</div>
-                            <div class="page-sub">Track submission and record checking</div>
-                        </div>
-                        <button class="btn btn-primary" onclick="openModal('modal-add-assignment')">+ New
-                            Assignment</button>
-                    </div>
-                    <div class="filter-row">
-                        <select id="filter-assign-class" onchange="loadAssignmentChecklist()">
-                            <option value="">Select Class</option>
-                        </select>
-                        <select id="filter-assign-name" onchange="loadAssignmentChecklist()">
-                            <option value="">Select Assignment</option>
-                        </select>
-                    </div>
-                    <div class="card">
-                        <div class="card-title">Student Checklist</div>
-                        <div
-                            style="display:flex;gap:40px;padding:8px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);">
-                            <span style="flex:1;">Student Name</span>
-                            <span style="width:80px;text-align:center;">Submitted</span>
-                            <span style="width:80px;text-align:center;">Checked</span>
-                        </div>
-                        <div id="assign-checklist"></div>
-                        <div style="margin-top:12px;display:flex;gap:8px;">
-                            <button class="btn btn-secondary btn-sm" onclick="exportAssignmentCSV()">⬇ Export
-                                CSV</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ====== TODO ====== -->
-                <div id="page-todo" class="page">
-                    <div class="page-header">
-                        <div>
-                            <div class="page-title">To-Do List</div>
-                            <div class="page-sub">Your personal task tracker</div>
-                        </div>
-                    </div>
-                    <div class="grid-2">
-                        <div class="card">
-                            <div class="card-title">Add Task</div>
-                            <div class="field"><label>Task</label><input type="text" id="todo-input"
-                                    placeholder="E.g. Grade Class 10A papers..."
-                                    onkeydown="if(event.key==='Enter')addTodo()"></div>
-                            <div class="form-row">
-                                <div class="field"><label>Priority</label>
-                                    <select id="todo-priority">
-                                        <option value="normal">Normal</option>
-                                        <option value="high">High</option>
-                                        <option value="low">Low</option>
-                                    </select>
-                                </div>
-                                <div class="field"><label>Due Date</label><input type="text" id="todo-due"
-                                        placeholder="e.g. 25 Mar"></div>
-                            </div>
-                            <button class="btn btn-primary" onclick="addTodo()">+ Add Task</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Pending <span id="todo-count" class="badge badge-blue">0</span>
-                            </div>
-                            <div id="todo-list"></div>
-                        </div>
-                    </div>
-                    <div class="card section-gap" style="margin-top:14px;">
-                        <div class="card-title">Completed Tasks</div>
-                        <div id="todo-done-list"></div>
-                    </div>
-                </div>
-
-            </div><!-- /main -->
-        </div><!-- /layout -->
-    </div><!-- /app -->
-
-    <!-- ===== MODALS ===== -->
-
-    <!-- Add Class -->
-    <div class="modal-overlay" id="modal-add-class">
-        <div class="modal">
-            <div class="modal-header">
-                <div class="modal-title">Add Class</div><button class="modal-close"
-                    onclick="closeModal('modal-add-class')">×</button>
-            </div>
-            <div class="form-row">
-                <div class="field"><label>Class / Section</label><input type="text" id="ac-class"
-                        placeholder="e.g. 10A"></div>
-                <div class="field"><label>Subject</label><input type="text" id="ac-subject"
-                        placeholder="e.g. Mathematics"></div>
-            </div>
-            <div class="form-row">
-                <div class="field"><label>Academic Year</label>
-                    <select id="ac-year">
+                <div class="filter-row">
+                    <select id="fc-yr" onchange="renderClasses()">
+                        <option value="">All Years</option>
                         <option>2025-26</option>
                         <option>2024-25</option>
                         <option>2023-24</option>
                     </select>
                 </div>
-                <div class="field"><label>Current Lecture No.</label><input type="text" id="ac-lecture"
-                        placeholder="e.g. 1"></div>
-            </div>
-            <div class="field"><label>Last Taught Topic</label><input type="text" id="ac-last"
-                    placeholder="e.g. Quadratic Equations"></div>
-            <div class="field"><label>Last Taught Date</label><input type="text" id="ac-date"
-                    placeholder="e.g. 18 Mar 2026"></div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
-                <button class="btn btn-secondary" onclick="closeModal('modal-add-class')">Cancel</button>
-                <button class="btn btn-primary" onclick="addClass()">Save Class</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Add Record -->
-    <div class="modal-overlay" id="modal-add-record">
-        <div class="modal">
-            <div class="modal-header">
-                <div class="modal-title">Add Lecture Record</div><button class="modal-close"
-                    onclick="closeModal('modal-add-record')">×</button>
-            </div>
-            <div class="form-row">
-                <div class="field"><label>Date</label><input type="text" id="rec-date" placeholder="18 Mar 2026"></div>
-                <div class="field"><label>Class</label><select id="rec-class"></select></div>
-            </div>
-            <div class="form-row">
-                <div class="field"><label>Subject</label><input type="text" id="rec-subject" placeholder="Mathematics">
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Subject</th>
+                                    <th>Yr</th>
+                                    <th>Lec</th>
+                                    <th>Last Taught</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tb-cls"></tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="field"><label>Lecture No.</label><input type="text" id="rec-lecture" placeholder="12"></div>
             </div>
-            <div class="field"><label>Topic Taught</label><input type="text" id="rec-topic"
-                    placeholder="e.g. Integration by Parts"></div>
-            <div class="field"><label>Notes</label><textarea id="rec-notes"
-                    placeholder="Additional notes..."></textarea></div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
-                <button class="btn btn-secondary" onclick="closeModal('modal-add-record')">Cancel</button>
-                <button class="btn btn-primary" onclick="addRecord()">Save Record</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- Add Exam -->
-    <div class="modal-overlay" id="modal-add-exam">
-        <div class="modal">
-            <div class="modal-header">
-                <div class="modal-title">Add Exam / Paper</div><button class="modal-close"
-                    onclick="closeModal('modal-add-exam')">×</button>
+            <!-- RECORDS -->
+            <div id="page-records" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Lecture Records</div>
+                        <div class="page-sub">What was taught</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-add-record')">+ Add</button>
+                </div>
+                <div class="filter-row"><select id="fr-cls" onchange="renderRecords()">
+                        <option value="">All Classes</option>
+                    </select></div>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Class</th>
+                                    <th>Lec</th>
+                                    <th>Topic</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tb-rec"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="field"><label>Title</label><input type="text" id="ex-title"
-                    placeholder="e.g. Mid-Term Paper 2026"></div>
-            <div class="form-row">
-                <div class="field"><label>Class</label><select id="ex-class"></select></div>
-                <div class="field"><label>Type</label>
-                    <select id="ex-type">
+
+            <!-- SYLLABUS -->
+            <div id="page-syllabus" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Syllabus Tracker</div>
+                        <div class="page-sub">Topic completion</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-add-syl')">+ Topic</button>
+                </div>
+                <div class="filter-row"><select id="fs-cls" onchange="renderSyllabus()">
+                        <option value="">All Classes</option>
+                    </select></div>
+                <div class="card" id="syl-prog-card" style="display:none">
+                    <div class="card-header">
+                        <div class="card-title">Progress</div><span id="syl-pct" class="badge badge-blue">0%</span>
+                    </div>
+                    <div class="card-pad">
+                        <div class="prog-bar">
+                            <div class="prog-fill" id="syl-bar" style="width:0%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div id="syl-list"></div>
+                </div>
+            </div>
+
+            <!-- TIMETABLE -->
+            <div id="page-timetable" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Timetable</div>
+                        <div class="page-sub">Tap cell to edit</div>
+                    </div>
+                </div>
+                <div class="card card-pad">
+                    <div class="tt-wrap">
+                        <div class="tt-grid" id="tt-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMS -->
+            <div id="page-exams" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Exams &amp; Papers</div>
+                        <div class="page-sub">Papers, practice, unit tests</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-add-exam')">+ Add</button>
+                </div>
+                <div class="filter-row">
+                    <select id="fe-cls" onchange="renderExams()">
+                        <option value="">All Classes</option>
+                    </select>
+                    <select id="fe-typ" onchange="renderExams()">
+                        <option value="">All Types</option>
                         <option>Main Exam</option>
                         <option>Practice</option>
                         <option>Unit Test</option>
                         <option>Assignment</option>
                     </select>
                 </div>
-            </div>
-            <div class="form-row">
-                <div class="field"><label>Date</label><input type="text" id="ex-date" placeholder="20 Mar 2026"></div>
-                <div class="field"><label>Max Marks</label><input type="text" id="ex-marks" placeholder="100"></div>
-            </div>
-            <div class="field"><label>Upload Paper (PDF)</label>
-                <div class="upload-zone" onclick="document.getElementById('ex-file').click()">
-                    📎 Click to attach PDF
-                    <input type="file" id="ex-file" accept=".pdf" style="display:none" onchange="previewExamFile(this)">
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Class</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Marks</th>
+                                    <th>File</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tb-exm"></tbody>
+                        </table>
+                    </div>
                 </div>
-                <div id="ex-file-preview" style="margin-top:6px;"></div>
             </div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
-                <button class="btn btn-secondary" onclick="closeModal('modal-add-exam')">Cancel</button>
-                <button class="btn btn-primary" onclick="addExam()">Save</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- Upload File -->
-    <div class="modal-overlay" id="modal-upload-file">
-        <div class="modal">
-            <div class="modal-header">
-                <div class="modal-title">Upload PPT / PDF</div><button class="modal-close"
-                    onclick="closeModal('modal-upload-file')">×</button>
+            <!-- MARKS -->
+            <div id="page-marks" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Marks &amp; Grades</div>
+                        <div class="page-sub">Enter student scores</div>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <select id="fm-cls" onchange="renderMarkExams()">
+                        <option value="">Select Class</option>
+                    </select>
+                    <select id="fm-exm" onchange="renderMarks()">
+                        <option value="">Select Exam</option>
+                    </select>
+                </div>
+                <div class="card" id="marks-sum-card" style="display:none">
+                    <div class="card-header">
+                        <div class="card-title">Summary</div>
+                    </div>
+                    <div class="card-pad" id="marks-sum"></div>
+                </div>
+                <div class="card">
+                    <div class="list-header"><span style="flex:1">Student</span><span class="s-col">Marks</span><span
+                            class="s-col">Grade</span></div>
+                    <div id="marks-list"></div>
+                </div>
+                <div style="margin-top:10px;display:flex;gap:8px">
+                    <button class="btn btn-secondary btn-sm" onclick="saveMarks()">💾 Save</button>
+                    <button class="btn btn-secondary btn-sm" onclick="exportMarksCSV()">⬇ Export CSV</button>
+                </div>
             </div>
-            <div class="field"><label>Title</label><input type="text" id="uf-title" placeholder="e.g. Chapter 3 Slides">
+
+            <!-- STUDENTS -->
+            <div id="page-students" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Student Lists</div>
+                        <div class="page-sub">Manage per class</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-add-student')">+ Add</button>
+                </div>
+                <div class="filter-row"><select id="fst-cls" onchange="renderStudents()">
+                        <option value="">All Classes</option>
+                    </select></div>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tb-stu"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="form-row">
-                <div class="field"><label>Class</label><select id="uf-class"></select></div>
-                <div class="field"><label>Type</label>
-                    <select id="uf-type">
+
+            <!-- ATTENDANCE -->
+            <div id="page-attendance" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Attendance</div>
+                        <div class="page-sub">Daily register</div>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <select id="fa-cls" onchange="renderAtt()">
+                        <option value="">Select Class</option>
+                    </select>
+                    <input type="date" id="fa-date" onchange="renderAtt()">
+                </div>
+                <div class="card" id="att-sum-card" style="display:none">
+                    <div class="card-pad" id="att-sum"></div>
+                </div>
+                <div class="card">
+                    <div class="list-header"><span style="flex:1">Student</span><span class="s-col">Present</span><span
+                            class="s-col">Absent</span></div>
+                    <div id="att-list"></div>
+                </div>
+                <div style="margin-top:10px;display:flex;gap:8px">
+                    <button class="btn btn-primary btn-sm" onclick="saveAtt()">💾 Save</button>
+                    <button class="btn btn-secondary btn-sm" onclick="exportAttCSV()">⬇ Export CSV</button>
+                </div>
+            </div>
+
+            <!-- ASSIGNMENTS -->
+            <div id="page-assignments" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Assignments</div>
+                        <div class="page-sub">Submission &amp; record tracking</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-add-assignment')">+ New</button>
+                </div>
+                <div class="filter-row">
+                    <select id="fasn-cls" onchange="renderAsnList()">
+                        <option value="">Select Class</option>
+                    </select>
+                    <select id="fasn-nam" onchange="renderAsnCheck()">
+                        <option value="">Select Assignment</option>
+                    </select>
+                </div>
+                <div class="card">
+                    <div class="list-header"><span style="flex:1">Student</span><span
+                            class="s-col">Submitted</span><span class="s-col">Checked</span></div>
+                    <div id="asn-list"></div>
+                </div>
+                <div style="margin-top:10px"><button class="btn btn-secondary btn-sm" onclick="exportAsnCSV()">⬇ Export
+                        CSV</button></div>
+            </div>
+
+            <!-- FILES -->
+            <div id="page-files" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">PPTs &amp; PDFs</div>
+                        <div class="page-sub">Teaching materials</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-upload-file')">+ Upload</button>
+                </div>
+                <div class="filter-row">
+                    <select id="ff-cls" onchange="renderFiles()">
+                        <option value="">All Classes</option>
+                    </select>
+                    <select id="ff-typ" onchange="renderFiles()">
+                        <option value="">All Types</option>
                         <option>PPT</option>
                         <option>PDF</option>
                         <option>Other</option>
                     </select>
                 </div>
+                <div class="file-grid" id="file-grid"></div>
+            </div>
+
+            <!-- NOTICES -->
+            <div id="page-notices" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Notice Board</div>
+                        <div class="page-sub">Announcements &amp; reminders</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="openM('m-add-notice')">+ Add</button>
+                </div>
+                <div class="card">
+                    <div id="notice-list"></div>
+                </div>
+            </div>
+
+            <!-- TODO -->
+            <div id="page-todo" class="page">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">To-Do List</div>
+                        <div class="page-sub">Personal task tracker</div>
+                    </div>
+                </div>
+                <div class="card card-pad" style="margin-bottom:12px">
+                    <div class="todo-add-row">
+                        <input type="text" id="todo-in" placeholder="Add a task..."
+                            onkeydown="if(event.key==='Enter')addTodo()">
+                        <button class="btn btn-primary" onclick="addTodo()">Add</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="field" style="margin:0"><label>Priority</label>
+                            <select id="todo-pri">
+                                <option value="normal">Normal</option>
+                                <option value="high">High</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="field" style="margin:0"><label>Due Date</label><input type="text" id="todo-due"
+                                placeholder="e.g. 25 Mar"></div>
+                    </div>
+                </div>
+                <div class="card" style="margin-bottom:12px">
+                    <div class="card-header">
+                        <div class="card-title">Pending</div><span id="todo-cnt" class="badge badge-blue">0</span>
+                    </div>
+                    <div id="todo-list"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Completed</div>
+                    </div>
+                    <div id="todo-done"></div>
+                </div>
+            </div>
+
+        </div><!-- /main -->
+
+        <div class="bottom-nav">
+            <div class="bn-item active" data-page="dashboard" onclick="go('dashboard')">
+                <div class="bn-icon">🏠</div>Home
+            </div>
+            <div class="bn-item" data-page="classes" onclick="go('classes')">
+                <div class="bn-icon">📚</div>Classes
+            </div>
+            <div class="bn-item" data-page="students" onclick="go('students')">
+                <div class="bn-icon">👥</div>Students
+            </div>
+            <div class="bn-item" data-page="attendance" onclick="go('attendance')">
+                <div class="bn-icon">✔️</div>Attend
+            </div>
+            <div class="bn-item" data-page="todo" onclick="go('todo')">
+                <div class="bn-icon">✅</div>Tasks
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="m-add-class">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <div class="modal-title">Add Class</div><button class="modal-close"
+                    onclick="closeM('m-add-class')">×</button>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Class / Section</label><input type="text" id="ac-name" placeholder="10A">
+                </div>
+                <div class="field"><label>Subject</label><input type="text" id="ac-sub" placeholder="Mathematics"></div>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Academic Year</label><select id="ac-yr">
+                        <option>2025-26</option>
+                        <option>2024-25</option>
+                        <option>2023-24</option>
+                    </select></div>
+                <div class="field"><label>Lecture No.</label><input type="number" id="ac-lec" placeholder="1" value="1">
+                </div>
+            </div>
+            <div class="field"><label>Last Taught Topic</label><input type="text" id="ac-top"
+                    placeholder="e.g. Quadratic Equations"></div>
+            <div class="field"><label>Date</label><input type="date" id="ac-dat"></div>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-add-class')">Cancel</button><button class="btn btn-primary"
+                    onclick="addClass()">Save Class</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="m-add-record">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <div class="modal-title">Add Lecture Record</div><button class="modal-close"
+                    onclick="closeM('m-add-record')">×</button>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Date</label><input type="date" id="rec-dat"></div>
+                <div class="field"><label>Class</label><select id="rec-cls"></select></div>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Lecture No.</label><input type="number" id="rec-lec" placeholder="1"></div>
+                <div class="field"><label>Subject</label><input type="text" id="rec-sub" placeholder="Auto"></div>
+            </div>
+            <div class="field"><label>Topic Taught</label><input type="text" id="rec-top"
+                    placeholder="e.g. Integration by Parts"></div>
+            <div class="field"><label>Notes</label><textarea id="rec-not" placeholder="Additional notes..."></textarea>
+            </div>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-add-record')">Cancel</button><button class="btn btn-primary"
+                    onclick="addRecord()">Save</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="m-add-syl">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <div class="modal-title">Add Syllabus Topic</div><button class="modal-close"
+                    onclick="closeM('m-add-syl')">×</button>
+            </div>
+            <div class="field"><label>Class</label><select id="syl-cls"></select></div>
+            <div class="field"><label>Topic</label><input type="text" id="syl-top" placeholder="Chapter 3: Polynomials">
+            </div>
+            <div class="field"><label>Status</label><select id="syl-sta">
+                    <option value="pending">Pending</option>
+                    <option value="taught">Taught</option>
+                    <option value="skipped">Skipped</option>
+                </select></div>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-add-syl')">Cancel</button><button class="btn btn-primary"
+                    onclick="addSyl()">Add</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="m-add-exam">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <div class="modal-title">Add Exam / Paper</div><button class="modal-close"
+                    onclick="closeM('m-add-exam')">×</button>
+            </div>
+            <div class="field"><label>Title</label><input type="text" id="ex-tit" placeholder="Mid-Term 2026"></div>
+            <div class="form-row">
+                <div class="field"><label>Class</label><select id="ex-cls"></select></div>
+                <div class="field"><label>Type</label><select id="ex-typ">
+                        <option>Main Exam</option>
+                        <option>Practice</option>
+                        <option>Unit Test</option>
+                        <option>Assignment</option>
+                    </select></div>
+            </div>
+            <div class="form-row">
+                <div class="field"><label>Date</label><input type="date" id="ex-dat"></div>
+                <div class="field"><label>Max Marks</label><input type="number" id="ex-mrk" placeholder="100"></div>
+            </div>
+            <div class="field"><label>Attach PDF</label>
+                <div class="upload-zone" onclick="document.getElementById('ex-fil').click()">📎 Tap to attach<input
+                        type="file" id="ex-fil" accept=".pdf" style="display:none" onchange="prevFile(this,'ex-prv')">
+                </div>
+                <div id="ex-prv" style="margin-top:5px;font-size:12px;color:var(--muted)"></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-add-exam')">Cancel</button><button class="btn btn-primary"
+                    onclick="addExam()">Save</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="m-upload-file">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <div class="modal-title">Upload File</div><button class="modal-close"
+                    onclick="closeM('m-upload-file')">×</button>
+            </div>
+            <div class="field"><label>Title</label><input type="text" id="uf-tit" placeholder="Chapter 3 Slides"></div>
+            <div class="form-row">
+                <div class="field"><label>Class</label><select id="uf-cls"></select></div>
+                <div class="field"><label>Type</label><select id="uf-typ">
+                        <option>PPT</option>
+                        <option>PDF</option>
+                        <option>Other</option>
+                    </select></div>
             </div>
             <div class="field"><label>File</label>
-                <div class="upload-zone" onclick="document.getElementById('uf-file').click()">
-                    📎 Click to upload file
-                    <input type="file" id="uf-file" accept=".pdf,.ppt,.pptx,.doc,.docx" style="display:none"
-                        onchange="previewUploadFile(this)">
-                </div>
-                <div id="uf-file-preview" style="margin-top:6px;"></div>
+                <div class="upload-zone" onclick="document.getElementById('uf-fil').click()">📎 Tap to upload<input
+                        type="file" id="uf-fil" accept=".pdf,.ppt,.pptx,.doc,.docx" style="display:none"
+                        onchange="prevFile(this,'uf-prv')"></div>
+                <div id="uf-prv" style="margin-top:5px;font-size:12px;color:var(--muted)"></div>
             </div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
-                <button class="btn btn-secondary" onclick="closeModal('modal-upload-file')">Cancel</button>
-                <button class="btn btn-primary" onclick="uploadFile()">Upload</button>
-            </div>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-upload-file')">Cancel</button><button class="btn btn-primary"
+                    onclick="uploadFile()">Upload</button></div>
         </div>
     </div>
 
-    <!-- Add Student -->
-    <div class="modal-overlay" id="modal-add-student">
+    <div class="modal-overlay" id="m-add-student">
         <div class="modal">
+            <div class="modal-handle"></div>
             <div class="modal-header">
                 <div class="modal-title">Add Student</div><button class="modal-close"
-                    onclick="closeModal('modal-add-student')">×</button>
+                    onclick="closeM('m-add-student')">×</button>
             </div>
             <div class="form-row">
-                <div class="field"><label>Full Name</label><input type="text" id="st-name" placeholder="Student Name">
+                <div class="field"><label>Full Name</label><input type="text" id="st-nam" placeholder="Student Name">
                 </div>
-                <div class="field"><label>Roll No.</label><input type="text" id="st-roll" placeholder="e.g. 01"></div>
+                <div class="field"><label>Roll No.</label><input type="text" id="st-rol" placeholder="01"></div>
             </div>
-            <div class="field"><label>Class</label><select id="st-class"></select></div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
-                <button class="btn btn-secondary" onclick="closeModal('modal-add-student')">Cancel</button>
-                <button class="btn btn-primary" onclick="addStudent()">Save Student</button>
-            </div>
+            <div class="field"><label>Class</label><select id="st-cls"></select></div>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-add-student')">Cancel</button><button class="btn btn-primary"
+                    onclick="addStudent()">Save</button></div>
         </div>
     </div>
 
-    <!-- Add Assignment -->
-    <div class="modal-overlay" id="modal-add-assignment">
+    <div class="modal-overlay" id="m-add-assignment">
         <div class="modal">
+            <div class="modal-handle"></div>
             <div class="modal-header">
                 <div class="modal-title">New Assignment</div><button class="modal-close"
-                    onclick="closeModal('modal-add-assignment')">×</button>
+                    onclick="closeM('m-add-assignment')">×</button>
             </div>
-            <div class="field"><label>Assignment Title</label><input type="text" id="asn-title"
-                    placeholder="e.g. Chapter 5 Exercise"></div>
+            <div class="field"><label>Title</label><input type="text" id="asn-tit" placeholder="Chapter 5 Exercise">
+            </div>
             <div class="form-row">
-                <div class="field"><label>Class</label><select id="asn-class"></select></div>
-                <div class="field"><label>Due Date</label><input type="text" id="asn-due" placeholder="25 Mar 2026">
-                </div>
+                <div class="field"><label>Class</label><select id="asn-cls"></select></div>
+                <div class="field"><label>Due Date</label><input type="date" id="asn-due"></div>
             </div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
-                <button class="btn btn-secondary" onclick="closeModal('modal-add-assignment')">Cancel</button>
-                <button class="btn btn-primary" onclick="addAssignment()">Create</button>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-add-assignment')">Cancel</button><button class="btn btn-primary"
+                    onclick="addAssignment()">Create</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="m-add-notice">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <div class="modal-title">Add Notice</div><button class="modal-close"
+                    onclick="closeM('m-add-notice')">×</button>
             </div>
+            <div class="field"><label>Title</label><input type="text" id="ntc-tit"
+                    placeholder="Reminder: Submit registers"></div>
+            <div class="field"><label>Class (optional)</label><select id="ntc-cls">
+                    <option value="">General</option>
+                </select></div>
+            <div class="field"><label>Details</label><textarea id="ntc-bod" placeholder="Details..."></textarea></div>
+            <div class="modal-footer"><button class="btn btn-secondary"
+                    onclick="closeM('m-add-notice')">Cancel</button><button class="btn btn-primary"
+                    onclick="addNotice()">Post</button></div>
         </div>
     </div>
 
     <script>
-        // ============================================================
-        // DATA LAYER – localStorage keyed per user
-        // ============================================================
-        let currentUser = null;
-
-        function getKey(k) { return `edu_${currentUser}_${k}`; }
-        function load(k) { return JSON.parse(localStorage.getItem(getKey(k)) || '[]'); }
-        function save(k, v) { localStorage.setItem(getKey(k), JSON.stringify(v)); }
-
-        // Data collections
-        let classes = [], records = [], exams = [], files = [], students = [], todos = [], assignments = [];
+        // ═══ DATA ═══
+        let U = null;
+        const K = k => `edu_${U}_${k}`;
+        const LD = k => JSON.parse(localStorage.getItem(K(k)) || '[]');
+        const SV = (k, v) => localStorage.setItem(K(k), JSON.stringify(v));
+        let classes = [], records = [], syllabus = [], exams = [], marks = {}, files = [], students = [], attendance = {}, assignments = [], todos = [], notices = [], timetable = {}, ufStore = {};
 
         function loadAll() {
-            classes = load('classes');
-            records = load('records');
-            exams = load('exams');
-            files = load('files');
-            students = load('students');
-            todos = load('todos');
-            assignments = load('assignments');
+            classes = LD('cls'); records = LD('rec'); syllabus = LD('syl'); exams = LD('exm');
+            marks = JSON.parse(localStorage.getItem(K('mrk')) || '{}');
+            files = LD('fil'); students = LD('stu');
+            attendance = JSON.parse(localStorage.getItem(K('att')) || '{}');
+            assignments = LD('asn'); todos = LD('tod'); notices = LD('ntc');
+            timetable = JSON.parse(localStorage.getItem(K('tt')) || '{}');
+            ufStore = JSON.parse(localStorage.getItem(K('ufs')) || '{}');
         }
         function saveAll() {
-            save('classes', classes);
-            save('records', records);
-            save('exams', exams);
-            save('files', files);
-            save('students', students);
-            save('todos', todos);
-            save('assignments', assignments);
+            SV('cls', classes); SV('rec', records); SV('syl', syllabus); SV('exm', exams);
+            localStorage.setItem(K('mrk'), JSON.stringify(marks));
+            SV('fil', files); SV('stu', students);
+            localStorage.setItem(K('att'), JSON.stringify(attendance));
+            SV('asn', assignments); SV('tod', todos); SV('ntc', notices);
+            localStorage.setItem(K('tt'), JSON.stringify(timetable));
+            localStorage.setItem(K('ufs'), JSON.stringify(ufStore));
         }
 
-        // ============================================================
-        // AUTH
-        // ============================================================
-        function switchTab(tab) {
-            document.getElementById('tab-login').style.display = tab === 'login' ? '' : 'none';
-            document.getElementById('tab-register').style.display = tab === 'register' ? '' : 'none';
-            document.querySelectorAll('.auth-tab').forEach((t, i) => {
-                t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
-            });
+        // ═══ AUTH ═══
+        function switchTab(t) {
+            document.getElementById('tab-login').style.display = t === 'login' ? '' : 'none';
+            document.getElementById('tab-register').style.display = t === 'register' ? '' : 'none';
+            document.querySelectorAll('.auth-tab').forEach((e, i) => e.classList.toggle('active', (t === 'login' && i === 0) || (t === 'register' && i === 1)));
         }
-
-        function getUsers() { return JSON.parse(localStorage.getItem('edu_users') || '{}'); }
-        function saveUsers(u) { localStorage.setItem('edu_users', JSON.stringify(u)); }
-
+        function getUsers() { return JSON.parse(localStorage.getItem('edu_users') || '{}') }
+        function saveUsers(u) { localStorage.setItem('edu_users', JSON.stringify(u)) }
         function doLogin() {
-            const email = document.getElementById('login-email').value.trim();
-            const pass = document.getElementById('login-pass').value;
-            const users = getUsers();
-            if (!users[email] || users[email].pass !== pass) {
-                document.getElementById('login-err').textContent = 'Invalid email or password.'; return;
-            }
-            currentUser = email;
-            localStorage.setItem('edu_session', email);
-            bootApp(users[email].name);
+            const em = document.getElementById('l-email').value.trim(), ps = document.getElementById('l-pass').value;
+            const us = getUsers();
+            if (!us[em] || us[em].pass !== ps) { document.getElementById('l-err').textContent = 'Invalid email or password.'; return; }
+            U = em; localStorage.setItem('edu_session', em); bootApp(us[em]);
         }
-
         function doRegister() {
-            const name = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const pass = document.getElementById('reg-pass').value;
-            if (!name || !email || !pass) { document.getElementById('reg-err').textContent = 'All fields required.'; return; }
-            if (pass.length < 6) { document.getElementById('reg-err').textContent = 'Password too short.'; return; }
-            const users = getUsers();
-            if (users[email]) { document.getElementById('reg-err').textContent = 'Email already registered.'; return; }
-            users[email] = { name, pass };
-            saveUsers(users);
-            currentUser = email;
-            localStorage.setItem('edu_session', email);
-            bootApp(name);
+            const nm = document.getElementById('r-name').value.trim(), em = document.getElementById('r-email').value.trim(),
+                ps = document.getElementById('r-pass').value, sc = document.getElementById('r-school').value.trim();
+            if (!nm || !em || !ps) { document.getElementById('r-err').textContent = 'All fields required.'; return; }
+            if (ps.length < 6) { document.getElementById('r-err').textContent = 'Password too short.'; return; }
+            const us = getUsers();
+            if (us[em]) { document.getElementById('r-err').textContent = 'Email already registered.'; return; }
+            us[em] = { name: nm, pass: ps, school: sc }; saveUsers(us);
+            U = em; localStorage.setItem('edu_session', em); bootApp(us[em]);
         }
-
-        function doLogout() {
-            localStorage.removeItem('edu_session');
-            currentUser = null;
-            document.getElementById('app').style.display = 'none';
-            document.getElementById('auth-screen').style.display = 'flex';
-        }
-
-        function bootApp(name) {
+        function doLogout() { localStorage.removeItem('edu_session'); U = null; document.getElementById('app').style.display = 'none'; document.getElementById('auth-screen').style.display = 'flex'; }
+        function bootApp(user) {
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('app').style.display = 'flex';
-            document.getElementById('topbar-name').textContent = name;
-            document.getElementById('dash-name').textContent = name.split(' ')[0];
-            const now = new Date();
-            document.getElementById('dash-date').textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            loadAll();
-            refreshAll();
-            navigate('dashboard');
+            document.getElementById('drawer-user').textContent = user.name + (user.school ? ' · ' + user.school : '');
+            const h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+            document.getElementById('dash-greet').textContent = g + ', ' + user.name.split(' ')[0] + ' 👋';
+            document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            const todayEl = document.getElementById('fa-date'); if (todayEl) todayEl.value = new Date().toISOString().split('T')[0];
+            loadAll(); go('dashboard');
         }
+        window.onload = () => { const s = localStorage.getItem('edu_session'); if (s) { const u = getUsers(); if (u[s]) { U = s; bootApp(u[s]); } } };
 
-        // Auto-login
-        window.onload = function () {
-            const sess = localStorage.getItem('edu_session');
-            if (sess) {
-                const users = getUsers();
-                if (users[sess]) { currentUser = sess; bootApp(users[sess].name); }
-            }
-        };
+        // ═══ DRAWER ═══
+        function openDrawer() { document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
+        function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
 
-        // ============================================================
-        // NAVIGATION
-        // ============================================================
-        function navigate(page) {
+        // ═══ NAVIGATION ═══
+        function go(page) {
+            closeDrawer();
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('[data-page]').forEach(n => n.classList.toggle('active', n.dataset.page === page));
             document.getElementById('page-' + page).classList.add('active');
-            document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
-            if (page === 'dashboard') renderDashboard();
-            if (page === 'classes') renderClassesTable();
-            if (page === 'records') { populateClassSelects(); renderRecordsTable(); }
-            if (page === 'exams') { populateClassSelects(); renderExamsTable(); }
-            if (page === 'files') { populateClassSelects(); renderFilesGrid(); }
-            if (page === 'students') { populateClassSelects(); renderStudentsTable(); }
-            if (page === 'assignments') { populateClassSelects(); renderAssignmentFilters(); loadAssignmentChecklist(); }
-            if (page === 'todo') renderTodos();
+            populateSels();
+            ({
+                dashboard: renderDash, classes: renderClasses, records: renderRecords, syllabus: renderSyllabus,
+                timetable: renderTimetable, exams: renderExams, marks: () => { renderMarkExams(); renderMarks(); },
+                students: renderStudents, attendance: renderAtt, assignments: () => { renderAsnList(); renderAsnCheck(); },
+                files: renderFiles, notices: renderNotices, todo: renderTodos
+            })[page]?.();
         }
 
-        // ============================================================
-        // MODAL HELPERS
-        // ============================================================
-        function openModal(id) {
-            populateClassSelects();
-            document.getElementById(id).classList.add('open');
-        }
-        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-        document.addEventListener('click', e => {
-            if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
-        });
+        // ═══ MODALS ═══
+        function openM(id) { populateSels(); document.getElementById(id).classList.add('open'); }
+        function closeM(id) { document.getElementById(id).classList.remove('open'); }
+        document.addEventListener('click', e => { if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open'); });
 
-        function populateClassSelects() {
-            const selects = ['rec-class', 'ex-class', 'uf-class', 'st-class', 'asn-class',
-                'filter-record-class', 'filter-exam-class', 'filter-file-class', 'filter-student-class', 'filter-assign-class'];
-            selects.forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                const cur = el.value;
-                el.innerHTML = id.startsWith('filter') ? '<option value="">All Classes</option>' : '<option value="">Select Class</option>';
-                classes.forEach(c => {
-                    const o = document.createElement('option');
-                    o.value = c.id; o.textContent = `${c.name} – ${c.subject}`;
-                    el.appendChild(o);
-                });
-                if (cur) el.value = cur;
+        const SEL_IDS = ['rec-cls', 'ex-cls', 'uf-cls', 'st-cls', 'asn-cls', 'syl-cls', 'ntc-cls', 'fr-cls', 'fe-cls', 'ff-cls', 'fst-cls', 'fa-cls', 'fasn-cls', 'fm-cls', 'fs-cls'];
+        function populateSels() {
+            SEL_IDS.forEach(id => {
+                const el = document.getElementById(id); if (!el) return;
+                const cv = el.value, isF = id.startsWith('f');
+                el.innerHTML = isF ? '<option value="">All Classes</option>' : id === 'ntc-cls' ? '<option value="">General</option>' : '<option value="">Select Class</option>';
+                classes.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name + ' – ' + c.sub; el.appendChild(o); });
+                if (cv) el.value = cv;
             });
         }
 
-        // ============================================================
-        // DASHBOARD
-        // ============================================================
-        function renderDashboard() {
-            document.getElementById('stat-classes').textContent = classes.length;
-            document.getElementById('stat-students').textContent = students.length;
-            document.getElementById('stat-files').textContent = files.length;
-            document.getElementById('stat-todos').textContent = todos.filter(t => !t.done).length;
-
-            const cl = document.getElementById('dash-classes-list');
-            if (!classes.length) { cl.innerHTML = '<div class="empty-state"><div class="empty-icon">📚</div>No classes yet</div>'; }
-            else {
-                cl.innerHTML = classes.slice(0, 4).map(c => `
-      <div class="todo-item">
-        <span class="badge badge-blue">${c.name}</span>
-        <span class="todo-text">${c.subject}</span>
-        <span class="badge badge-gray">Lec ${c.lecture}</span>
-      </div>`).join('');
-            }
-
-            const tl = document.getElementById('dash-todo-list');
-            const pending = todos.filter(t => !t.done).slice(0, 4);
-            if (!pending.length) { tl.innerHTML = '<div class="empty-state"><div class="empty-icon">📌</div>All clear!</div>'; }
-            else {
-                tl.innerHTML = pending.map(t => `
-      <div class="todo-item">
-        <input type="checkbox" onchange="toggleTodoById('${t.id}')">
-        <span class="todo-text">${t.text}</span>
-        ${t.due ? `<span class="todo-meta">${t.due}</span>` : ''}
-      </div>`).join('');
-            }
+        // ═══ DASHBOARD ═══
+        function renderDash() {
+            document.getElementById('s-cls').textContent = classes.length;
+            document.getElementById('s-stu').textContent = students.length;
+            document.getElementById('s-fil').textContent = files.length;
+            document.getElementById('s-tod').textContent = todos.filter(t => !t.done).length;
+            const dc = document.getElementById('d-cls');
+            dc.innerHTML = !classes.length ? `<div class="empty"><div class="empty-icon">📚</div>No classes</div>` :
+                classes.slice(0, 3).map(c => `<div class="todo-item"><span class="badge badge-blue">${c.name}</span><span style="flex:1;font-size:12px;padding:0 6px">${c.sub}</span><span class="badge badge-gray">Lec ${c.lec}</span></div>`).join('');
+            const dt = document.getElementById('d-tod');
+            const p = todos.filter(t => !t.done).slice(0, 3);
+            dt.innerHTML = !p.length ? `<div class="empty"><div class="empty-icon">✅</div>All clear!</div>` :
+                p.map(t => `<div class="todo-item"><input type="checkbox" class="t-check" onchange="toggleTodo('${t.id}')"><span class="t-text">${t.text}</span></div>`).join('');
         }
 
-        // ============================================================
-        // CLASSES
-        // ============================================================
+        // ═══ CLASSES ═══
         function addClass() {
-            const name = document.getElementById('ac-class').value.trim();
-            const subject = document.getElementById('ac-subject').value.trim();
-            if (!name || !subject) return;
-            classes.push({
-                id: uid(), name, subject,
-                year: document.getElementById('ac-year').value,
-                lecture: document.getElementById('ac-lecture').value || '1',
-                lastTopic: document.getElementById('ac-last').value,
-                lastDate: document.getElementById('ac-date').value
-            });
-            saveAll(); closeModal('modal-add-class'); clearFields(['ac-class', 'ac-subject', 'ac-lecture', 'ac-last', 'ac-date']);
-            renderClassesTable();
+            const nm = document.getElementById('ac-name').value.trim(), sb = document.getElementById('ac-sub').value.trim();
+            if (!nm || !sb) return;
+            classes.push({ id: uid(), name: nm, sub: sb, yr: document.getElementById('ac-yr').value, lec: document.getElementById('ac-lec').value || '1', lastTopic: document.getElementById('ac-top').value, lastDate: document.getElementById('ac-dat').value });
+            saveAll(); closeM('m-add-class'); cf(['ac-name', 'ac-sub', 'ac-lec', 'ac-top', 'ac-dat']); renderClasses();
         }
-
-        function renderClassesTable() {
-            const yr = document.getElementById('filter-class-year').value;
-            const filtered = classes.filter(c => !yr || c.year === yr);
-            const tb = document.getElementById('classes-tbody');
-            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No classes found.</td></tr>'; return; }
-            tb.innerHTML = filtered.map(c => `
-    <tr>
-      <td><strong>${c.name}</strong></td>
-      <td>${c.subject}</td>
-      <td><span class="badge badge-gray">${c.year}</span></td>
-      <td><span class="badge badge-blue">Lecture ${c.lecture}</span></td>
-      <td>${c.lastDate || '—'}<br><small style="color:var(--muted)">${c.lastTopic || ''}</small></td>
-      <td>${students.filter(s => s.classId === c.id).length}</td>
-      <td>
-        <button class="btn btn-sm btn-secondary" onclick="editLecture('${c.id}')">Update Lecture</button>
-        <button class="btn btn-sm btn-danger" onclick="deleteClass('${c.id}')">Delete</button>
-      </td>
-    </tr>`).join('');
+        function renderClasses() {
+            const yr = document.getElementById('fc-yr').value;
+            const f = classes.filter(c => !yr || c.yr === yr);
+            const tb = document.getElementById('tb-cls');
+            if (!f.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">No classes</td></tr>'; return; }
+            tb.innerHTML = f.map(c => `<tr>
+    <td><strong>${c.name}</strong></td><td>${c.sub}</td><td><span class="badge badge-gray">${c.yr}</span></td>
+    <td><span class="badge badge-blue">${c.lec}</span></td>
+    <td style="font-size:12px">${c.lastDate || '—'}<br><span style="color:var(--muted)">${c.lastTopic || ''}</span></td>
+    <td style="white-space:nowrap;display:flex;gap:4px">
+      <button class="btn btn-sm btn-secondary" onclick="updLec('${c.id}')">Update</button>
+      <button class="btn btn-sm btn-danger" onclick="delClass('${c.id}')">Del</button>
+    </td></tr>`).join('');
         }
+        function updLec(id) { const c = classes.find(x => x.id === id); const l = prompt('Lecture #:', c.lec); if (l === null) return; const t = prompt('Last topic:', c.lastTopic); c.lec = l; c.lastTopic = t; c.lastDate = new Date().toISOString().split('T')[0]; saveAll(); renderClasses(); }
+        function delClass(id) { if (!confirm('Delete?')) return; classes = classes.filter(c => c.id !== id); saveAll(); renderClasses(); }
 
-        function editLecture(id) {
-            const c = classes.find(x => x.id === id);
-            const lec = prompt('Update lecture number:', c.lecture);
-            if (lec === null) return;
-            const topic = prompt('Last taught topic:', c.lastTopic);
-            const date = prompt('Date (e.g. 19 Mar 2026):', c.lastDate);
-            c.lecture = lec; c.lastTopic = topic; c.lastDate = date;
-            saveAll(); renderClassesTable();
-        }
-
-        function deleteClass(id) {
-            if (!confirm('Delete this class?')) return;
-            classes = classes.filter(c => c.id !== id); saveAll(); renderClassesTable();
-        }
-
-        // ============================================================
-        // RECORDS
-        // ============================================================
+        // ═══ RECORDS ═══
+        document.addEventListener('change', e => { if (e.target.id === 'rec-cls') { const c = classes.find(x => x.id === e.target.value); if (c) document.getElementById('rec-sub').value = c.sub; } });
         function addRecord() {
-            const classId = document.getElementById('rec-class').value;
-            const topic = document.getElementById('rec-topic').value.trim();
-            if (!classId || !topic) return;
-            records.push({
-                id: uid(), date: document.getElementById('rec-date').value,
-                classId, subject: document.getElementById('rec-subject').value,
-                lecture: document.getElementById('rec-lecture').value,
-                topic, notes: document.getElementById('rec-notes').value
+            const cid = document.getElementById('rec-cls').value, top = document.getElementById('rec-top').value.trim();
+            if (!cid || !top) return;
+            records.push({ id: uid(), date: document.getElementById('rec-dat').value, classId: cid, sub: document.getElementById('rec-sub').value, lec: document.getElementById('rec-lec').value, topic: top, notes: document.getElementById('rec-not').value });
+            saveAll(); closeM('m-add-record'); cf(['rec-dat', 'rec-lec', 'rec-top', 'rec-not', 'rec-sub']); renderRecords();
+        }
+        function renderRecords() {
+            const cf2 = document.getElementById('fr-cls').value;
+            const f = records.filter(r => !cf2 || r.classId === cf2).slice().reverse();
+            const tb = document.getElementById('tb-rec');
+            if (!f.length) { tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">No records</td></tr>'; return; }
+            tb.innerHTML = f.map(r => { const c = classes.find(x => x.id === r.classId); return `<tr><td>${r.date || '—'}</td><td>${c ? c.name : '—'}</td><td><span class="badge badge-blue">${r.lec}</span></td><td>${r.topic}</td><td style="font-size:12px;color:var(--muted)">${r.notes || '—'}</td></tr>`; }).join('');
+        }
+
+        // ═══ SYLLABUS ═══
+        function addSyl() {
+            const cid = document.getElementById('syl-cls').value, top = document.getElementById('syl-top').value.trim();
+            if (!cid || !top) return;
+            syllabus.push({ id: uid(), classId: cid, topic: top, status: document.getElementById('syl-sta').value });
+            saveAll(); closeM('m-add-syl'); cf(['syl-top']); renderSyllabus();
+        }
+        function renderSyllabus() {
+            const cf2 = document.getElementById('fs-cls').value;
+            const f = syllabus.filter(s => !cf2 || s.classId === cf2);
+            const pc = document.getElementById('syl-prog-card'), list = document.getElementById('syl-list');
+            if (!f.length) { pc.style.display = 'none'; list.innerHTML = '<div class="empty"><div class="empty-icon">📖</div>No topics added</div>'; return; }
+            const taught = f.filter(s => s.status === 'taught').length, pct = Math.round((taught / f.length) * 100);
+            pc.style.display = ''; document.getElementById('syl-pct').textContent = pct + '%'; document.getElementById('syl-bar').style.width = pct + '%';
+            list.innerHTML = f.map(s => `<div class="syl-item">
+    <span class="syl-topic">${s.topic}</span>
+    <select style="border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:12px;font-family:inherit;" onchange="updSyl('${s.id}',this.value)">
+      <option value="pending" ${s.status === 'pending' ? 'selected' : ''}>Pending</option>
+      <option value="taught" ${s.status === 'taught' ? 'selected' : ''}>Taught ✓</option>
+      <option value="skipped" ${s.status === 'skipped' ? 'selected' : ''}>Skipped</option>
+    </select>
+    <button class="btn btn-sm btn-danger" onclick="delSyl('${s.id}')">✕</button>
+  </div>`).join('');
+        }
+        function updSyl(id, val) { const s = syllabus.find(x => x.id === id); if (s) { s.status = val; saveAll(); renderSyllabus(); } }
+        function delSyl(id) { syllabus = syllabus.filter(s => s.id !== id); saveAll(); renderSyllabus(); }
+
+        // ═══ TIMETABLE ═══
+        const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], PERS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8'];
+        function renderTimetable() {
+            const grid = document.getElementById('tt-grid');
+            let h = '<div class="tt-head"></div>' + DAYS.map(d => `<div class="tt-head">${d}</div>`).join('');
+            PERS.forEach(p => {
+                h += `<div class="tt-time">${p}</div>`;
+                DAYS.forEach(d => { const k = `${d}_${p}`, v = timetable[k] || ''; h += `<div class="tt-cell ${v ? 'filled' : ''}" onclick="editTT('${k}')">${v || '+'}</div>`; });
             });
-            saveAll(); closeModal('modal-add-record'); clearFields(['rec-date', 'rec-subject', 'rec-lecture', 'rec-topic', 'rec-notes']);
-            renderRecordsTable();
+            grid.innerHTML = h;
         }
+        function editTT(k) { const v = prompt('Class/subject (blank=clear):', timetable[k] || ''); if (v === null) return; if (v.trim()) timetable[k] = v.trim(); else delete timetable[k]; saveAll(); renderTimetable(); }
 
-        function renderRecordsTable() {
-            const cf = document.getElementById('filter-record-class').value;
-            const filtered = records.filter(r => !cf || r.classId === cf);
-            const tb = document.getElementById('records-tbody');
-            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">No records found.</td></tr>'; return; }
-            tb.innerHTML = filtered.slice().reverse().map(r => {
-                const cls = classes.find(c => c.id === r.classId);
-                return `<tr>
-      <td>${r.date || '—'}</td>
-      <td>${cls ? cls.name : '—'}</td>
-      <td>${r.subject || (cls ? cls.subject : '—')}</td>
-      <td><span class="badge badge-blue">Lec ${r.lecture}</span></td>
-      <td>${r.topic}</td>
-      <td style="color:var(--muted);font-size:12px;">${r.notes || '—'}</td>
-    </tr>`;
-            }).join('');
+        // ═══ EXAMS ═══
+        function prevFile(input, prevId) {
+            const f = input.files[0]; if (!f) return;
+            const k = 'f_' + Date.now();
+            const reader = new FileReader();
+            reader.onload = e => { ufStore[k] = { name: f.name, size: f.size, data: e.target.result }; saveAll(); };
+            reader.readAsDataURL(f);
+            input.dataset.key = k;
+            document.getElementById(prevId).textContent = '📎 ' + f.name + ' (' + Math.round(f.size / 1024) + ' KB)';
         }
-
-        // ============================================================
-        // EXAMS
-        // ============================================================
-        let examFiles = {};
-
-        function previewExamFile(input) {
-            const f = input.files[0];
-            if (!f) return;
-            const key = 'ef_' + Date.now();
-            examFiles[key] = { name: f.name, size: f.size, url: URL.createObjectURL(f) };
-            document.getElementById('ex-file').dataset.key = key;
-            document.getElementById('ex-file-preview').innerHTML = `<div class="file-item"><span class="file-icon">📄</span><span class="file-name">${f.name}</span><span class="file-size">${(f.size / 1024).toFixed(1)} KB</span></div>`;
-        }
-
         function addExam() {
-            const classId = document.getElementById('ex-class').value;
-            const title = document.getElementById('ex-title').value.trim();
-            if (!title || !classId) return;
-            const fkey = document.getElementById('ex-file').dataset.key;
-            exams.push({
-                id: uid(), title, classId,
-                type: document.getElementById('ex-type').value,
-                date: document.getElementById('ex-date').value,
-                marks: document.getElementById('ex-marks').value,
-                fileKey: fkey || null
-            });
-            saveAll(); closeModal('modal-add-exam');
-            clearFields(['ex-title', 'ex-date', 'ex-marks']);
-            document.getElementById('ex-file-preview').innerHTML = '';
-            renderExamsTable();
+            const cid = document.getElementById('ex-cls').value, tit = document.getElementById('ex-tit').value.trim();
+            if (!tit || !cid) return;
+            const fk = document.getElementById('ex-fil').dataset.key || null;
+            exams.push({ id: uid(), title: tit, classId: cid, type: document.getElementById('ex-typ').value, date: document.getElementById('ex-dat').value, marks: document.getElementById('ex-mrk').value, fileKey: fk });
+            saveAll(); closeM('m-add-exam'); cf(['ex-tit', 'ex-dat', 'ex-mrk']); document.getElementById('ex-prv').textContent = ''; delete document.getElementById('ex-fil').dataset.key; renderExams();
         }
-
-        function renderExamsTable() {
-            const cf = document.getElementById('filter-exam-class').value;
-            const tf = document.getElementById('filter-exam-type').value;
-            const filtered = exams.filter(e => (!cf || e.classId === cf) && (!tf || e.type === tf));
-            const tb = document.getElementById('exams-tbody');
-            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No exams found.</td></tr>'; return; }
-            tb.innerHTML = filtered.slice().reverse().map(e => {
-                const cls = classes.find(c => c.id === e.classId);
-                const badge = {
-                    'Main Exam': 'badge-red', 'Practice': 'badge-green',
-                    'Unit Test': 'badge-yellow', 'Assignment': 'badge-blue'
-                }[e.type] || 'badge-gray';
-                const fileHtml = e.fileKey && examFiles[e.fileKey]
-                    ? `<a href="${examFiles[e.fileKey].url}" download="${examFiles[e.fileKey].name}" class="btn btn-sm btn-secondary">⬇ Download</a>` : '—';
-                return `<tr>
-      <td><strong>${e.title}</strong></td>
-      <td>${cls ? cls.name : '—'}</td>
-      <td>${cls ? cls.subject : '—'}</td>
-      <td><span class="badge ${badge}">${e.type}</span></td>
-      <td>${e.date || '—'}</td>
-      <td>${e.marks || '—'}</td>
-      <td>${fileHtml}</td>
-    </tr>`;
+        function renderExams() {
+            const cf2 = document.getElementById('fe-cls').value, tf = document.getElementById('fe-typ').value;
+            const f = exams.filter(e => (!cf2 || e.classId === cf2) && (!tf || e.type === tf)).slice().reverse();
+            const tb = document.getElementById('tb-exm');
+            if (!f.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">No exams</td></tr>'; return; }
+            const bm = { 'Main Exam': 'badge-red', 'Practice': 'badge-green', 'Unit Test': 'badge-yellow', 'Assignment': 'badge-blue' };
+            tb.innerHTML = f.map(e => {
+                const c = classes.find(x => x.id === e.classId), fd = e.fileKey && ufStore[e.fileKey];
+                return `<tr><td><strong>${e.title}</strong></td><td>${c ? c.name : '—'}</td><td><span class="badge ${bm[e.type] || 'badge-gray'}">${e.type}</span></td><td>${e.date || '—'}</td><td>${e.marks || '—'}</td><td>${fd ? `<a href="${fd.data}" download="${fd.name}" class="btn btn-sm btn-secondary">⬇</a>` : '—'}</td></tr>`;
             }).join('');
         }
 
-        // ============================================================
-        // FILES
-        // ============================================================
-        let uploadedFiles = {};
-
-        function previewUploadFile(input) {
-            const f = input.files[0];
-            if (!f) return;
-            const key = 'uf_' + Date.now();
-            uploadedFiles[key] = { name: f.name, size: f.size, url: URL.createObjectURL(f) };
-            document.getElementById('uf-file').dataset.key = key;
-            document.getElementById('uf-file-preview').innerHTML = `<div class="file-item"><span class="file-icon">📎</span><span class="file-name">${f.name}</span><span class="file-size">${(f.size / 1024).toFixed(1)} KB</span></div>`;
+        // ═══ MARKS ═══
+        function gradeOf(pct) { if (pct >= 90) return { g: 'A+', c: 'badge-green' }; if (pct >= 80) return { g: 'A', c: 'badge-green' }; if (pct >= 70) return { g: 'B', c: 'badge-blue' }; if (pct >= 60) return { g: 'C', c: 'badge-blue' }; if (pct >= 45) return { g: 'D', c: 'badge-yellow' }; return { g: 'F', c: 'badge-red' }; }
+        function renderMarkExams() {
+            const cid = document.getElementById('fm-cls').value, sel = document.getElementById('fm-exm'), cv = sel.value;
+            sel.innerHTML = '<option value="">Select Exam</option>';
+            exams.filter(e => !cid || e.classId === cid).forEach(e => { const o = document.createElement('option'); o.value = e.id; o.textContent = e.title; sel.appendChild(o); });
+            if (cv) sel.value = cv; renderMarks();
         }
-
-        function uploadFile() {
-            const classId = document.getElementById('uf-class').value;
-            const title = document.getElementById('uf-title').value.trim();
-            if (!title) return;
-            const fkey = document.getElementById('uf-file').dataset.key;
-            files.push({
-                id: uid(), title, classId,
-                type: document.getElementById('uf-type').value,
-                fileKey: fkey || null, date: new Date().toLocaleDateString('en-IN')
-            });
-            saveAll(); closeModal('modal-upload-file');
-            clearFields(['uf-title']);
-            document.getElementById('uf-file-preview').innerHTML = '';
-            renderFilesGrid();
-        }
-
-        function renderFilesGrid() {
-            const cf = document.getElementById('filter-file-class').value;
-            const tf = document.getElementById('filter-file-type').value;
-            const filtered = files.filter(f => (!cf || f.classId === cf) && (!tf || f.type === tf));
-            const grid = document.getElementById('files-grid');
-            if (!filtered.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📁</div>No files uploaded yet</div>'; return; }
-            grid.innerHTML = filtered.slice().reverse().map(f => {
-                const cls = classes.find(c => c.id === f.classId);
-                const icon = f.type === 'PPT' ? '📊' : f.type === 'PDF' ? '📄' : '📎';
-                const badge = f.type === 'PPT' ? 'badge-yellow' : f.type === 'PDF' ? 'badge-red' : 'badge-gray';
-                const fileData = f.fileKey ? uploadedFiles[f.fileKey] : null;
-                return `<div class="card" style="padding:14px;">
-      <div style="font-size:28px;margin-bottom:8px;">${icon}</div>
-      <div style="font-weight:600;font-size:13px;margin-bottom:4px;">${f.title}</div>
-      <div style="color:var(--muted);font-size:12px;margin-bottom:8px;">${cls ? cls.name : 'General'} · ${f.date}</div>
-      <span class="badge ${badge}">${f.type}</span>
-      <div style="margin-top:10px;display:flex;gap:6px;">
-        ${fileData ? `<a href="${fileData.url}" download="${fileData.name}" class="btn btn-sm btn-secondary">⬇ Download</a>` : ''}
-        <button class="btn btn-sm btn-danger" onclick="deleteFile('${f.id}')">Delete</button>
-      </div>
+        function renderMarks() {
+            const cid = document.getElementById('fm-cls').value, eid = document.getElementById('fm-exm').value;
+            const ml = document.getElementById('marks-list'), sc = document.getElementById('marks-sum-card');
+            if (!cid || !eid) { ml.innerHTML = '<div class="empty"><div class="empty-icon">📊</div>Select class and exam</div>'; sc.style.display = 'none'; return; }
+            const exm = exams.find(e => e.id === eid), maxM = exm ? parseInt(exm.marks) || 100 : 100;
+            const cls = students.filter(s => s.classId === cid);
+            if (!marks[eid]) marks[eid] = {};
+            ml.innerHTML = cls.length ? cls.map(s => {
+                const m = marks[eid][s.id] || '', pct = m ? Math.round((parseInt(m) / maxM) * 100) : null, gr = pct !== null ? gradeOf(pct) : { g: '—', c: 'badge-gray' };
+                return `<div class="s-row"><span class="s-name">${s.roll ? s.roll + '. ' : ''}${s.name}</span>
+      <span class="s-col"><input style="width:60px;padding:5px 6px;font-size:13px;text-align:center;border:1px solid var(--border);border-radius:7px;font-family:inherit;" type="number" min="0" max="${maxM}" value="${m}" placeholder="—" onchange="marks['${eid}']['${s.id}']=this.value;updGrade('${eid}','${s.id}',${maxM},this.value)"></span>
+      <span class="s-col"><span class="badge ${gr.c}" id="mg_${eid}_${s.id}">${gr.g}</span></span>
     </div>`;
-            }).join('');
+            }).join('') : `<div class="empty">No students</div>`;
+            updMarksSummary(eid, maxM, cls); sc.style.display = cls.length ? '' : 'none';
+        }
+        function updGrade(eid, sid, maxM, val) { const pct = val ? Math.round((parseInt(val) / maxM) * 100) : null, gr = pct !== null ? gradeOf(pct) : { g: '—', c: 'badge-gray' }, el = document.getElementById(`mg_${eid}_${sid}`); if (el) { el.textContent = gr.g; el.className = 'badge ' + gr.c; } const cid = document.getElementById('fm-cls').value; updMarksSummary(eid, maxM, students.filter(s => s.classId === cid)); }
+        function updMarksSummary(eid, maxM, cls) {
+            const ms = document.getElementById('marks-sum');
+            const vals = cls.map(s => parseInt(marks[eid] && marks[eid][s.id]) || null).filter(v => v !== null);
+            if (!vals.length) { ms.innerHTML = '<span style="color:var(--muted);font-size:13px">Enter marks to see summary</span>'; return; }
+            const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+            ms.innerHTML = `<div class="summary-row"><span>Avg: <strong>${avg}/${maxM}</strong></span><span>Highest: <strong>${Math.max(...vals)}</strong></span><span>Lowest: <strong>${Math.min(...vals)}</strong></span><span>Appeared: <strong>${vals.length}/${cls.length}</strong></span></div>`;
+        }
+        function saveMarks() { saveAll(); alert('Marks saved!'); }
+        function exportMarksCSV() {
+            const cid = document.getElementById('fm-cls').value, eid = document.getElementById('fm-exm').value;
+            if (!cid || !eid) return;
+            const exm = exams.find(e => e.id === eid), maxM = exm ? parseInt(exm.marks) || 100 : 100;
+            const cls = students.filter(s => s.classId === cid);
+            let csv = 'Roll,Name,Marks,Max,Percentage,Grade\n';
+            cls.forEach(s => { const m = marks[eid] && marks[eid][s.id] || '', pct = m ? Math.round((parseInt(m) / maxM) * 100) : '', gr = pct !== '' ? gradeOf(pct).g : ''; csv += `${s.roll || ''},${s.name},${m},${maxM},${pct ? pct + '%' : ''},${gr}\n`; });
+            dlCSV(csv, `${exm ? exm.title : 'marks'}_grades.csv`);
         }
 
-        function deleteFile(id) {
-            files = files.filter(f => f.id !== id); saveAll(); renderFilesGrid();
-        }
-
-        // ============================================================
-        // STUDENTS
-        // ============================================================
+        // ═══ STUDENTS ═══
         function addStudent() {
-            const name = document.getElementById('st-name').value.trim();
-            const classId = document.getElementById('st-class').value;
-            if (!name || !classId) return;
-            students.push({ id: uid(), name, roll: document.getElementById('st-roll').value, classId });
-            saveAll(); closeModal('modal-add-student'); clearFields(['st-name', 'st-roll']);
-            renderStudentsTable();
+            const nm = document.getElementById('st-nam').value.trim(), cid = document.getElementById('st-cls').value;
+            if (!nm || !cid) return;
+            students.push({ id: uid(), name: nm, roll: document.getElementById('st-rol').value, classId: cid });
+            saveAll(); closeM('m-add-student'); cf(['st-nam', 'st-rol']); renderStudents();
         }
+        function renderStudents() {
+            const cf2 = document.getElementById('fst-cls').value;
+            const f = students.filter(s => !cf2 || s.classId === cf2);
+            const tb = document.getElementById('tb-stu');
+            if (!f.length) { tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">No students</td></tr>'; return; }
+            tb.innerHTML = f.map(s => { const c = classes.find(x => x.id === s.classId); return `<tr><td>${s.roll || '—'}</td><td>${s.name}</td><td>${c ? c.name : '—'}</td><td><button class="btn btn-sm btn-danger" onclick="delStu('${s.id}')">Remove</button></td></tr>`; }).join('');
+        }
+        function delStu(id) { students = students.filter(s => s.id !== id); saveAll(); renderStudents(); }
 
-        function renderStudentsTable() {
-            const cf = document.getElementById('filter-student-class').value;
-            const filtered = students.filter(s => !cf || s.classId === cf);
-            const tb = document.getElementById('students-tbody');
-            if (!filtered.length) { tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px;">No students found.</td></tr>'; return; }
-            tb.innerHTML = filtered.map(s => {
-                const cls = classes.find(c => c.id === s.classId);
-                return `<tr>
-      <td>${s.roll || '—'}</td>
-      <td>${s.name}</td>
-      <td>${cls ? cls.name + ' – ' + cls.subject : '—'}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="deleteStudent('${s.id}')">Remove</button></td>
-    </tr>`;
+        // ═══ ATTENDANCE ═══
+        function renderAtt() {
+            const cid = document.getElementById('fa-cls').value, date = document.getElementById('fa-date').value;
+            const list = document.getElementById('att-list'), sc = document.getElementById('att-sum-card');
+            if (!cid) { list.innerHTML = '<div class="empty"><div class="empty-icon">✔️</div>Select a class</div>'; sc.style.display = 'none'; return; }
+            const cls = students.filter(s => s.classId === cid), key = `${cid}_${date}`;
+            if (!attendance[key]) attendance[key] = {};
+            if (!cls.length) { list.innerHTML = '<div class="empty">No students</div>'; sc.style.display = 'none'; return; }
+            list.innerHTML = cls.map(s => {
+                const cur = attendance[key][s.id] || 'P';
+                return `<div class="s-row"><span class="s-name">${s.roll ? s.roll + '. ' : ''}${s.name}</span>
+      <span class="s-col"><input type="checkbox" class="t-check" ${cur === 'P' ? 'checked' : ''} onchange="setAtt('${key}','${s.id}',this.checked?'P':'A')"></span>
+      <span class="s-col"><input type="checkbox" class="t-check" ${cur === 'A' ? 'checked' : ''} onchange="setAtt('${key}','${s.id}',this.checked?'A':'P')"></span>
+    </div>`;
             }).join('');
+            updAttSum(key, cls); sc.style.display = '';
+        }
+        function setAtt(key, sid, val) { if (!attendance[key]) attendance[key] = {}; attendance[key][sid] = val; const cid = document.getElementById('fa-cls').value; updAttSum(key, students.filter(s => s.classId === cid)); }
+        function updAttSum(key, cls) {
+            const pr = cls.filter(s => (attendance[key] && attendance[key][s.id] || 'P') === 'P').length, pct = Math.round((pr / cls.length) * 100);
+            document.getElementById('att-sum').innerHTML = `<div class="summary-row"><span>Present: <strong>${pr}/${cls.length}</strong></span><span>Attendance: <strong>${pct}%</strong></span></div><div class="prog-bar" style="margin-top:8px"><div class="prog-fill" style="width:${pct}%"></div></div>`;
+        }
+        function saveAtt() { saveAll(); alert('Attendance saved!'); }
+        function exportAttCSV() {
+            const cid = document.getElementById('fa-cls').value, date = document.getElementById('fa-date').value; if (!cid) return;
+            const cls = students.filter(s => s.classId === cid), key = `${cid}_${date}`;
+            let csv = 'Date,Roll,Name,Status\n';
+            cls.forEach(s => { const st = attendance[key] && attendance[key][s.id] || 'P'; csv += `${date},${s.roll || ''},${s.name},${st === 'P' ? 'Present' : 'Absent'}\n`; });
+            dlCSV(csv, `attendance_${date}.csv`);
         }
 
-        function deleteStudent(id) {
-            students = students.filter(s => s.id !== id); saveAll(); renderStudentsTable();
-        }
-
-        // ============================================================
-        // ASSIGNMENTS
-        // ============================================================
+        // ═══ ASSIGNMENTS ═══
         function addAssignment() {
-            const classId = document.getElementById('asn-class').value;
-            const title = document.getElementById('asn-title').value.trim();
-            if (!title || !classId) return;
-            const classStudents = students.filter(s => s.classId === classId);
-            const checklist = {};
-            classStudents.forEach(s => { checklist[s.id] = { submitted: false, checked: false }; });
-            assignments.push({ id: uid(), title, classId, due: document.getElementById('asn-due').value, checklist });
-            saveAll(); closeModal('modal-add-assignment'); clearFields(['asn-title', 'asn-due']);
-            renderAssignmentFilters(); loadAssignmentChecklist();
+            const cid = document.getElementById('asn-cls').value, tit = document.getElementById('asn-tit').value.trim();
+            if (!tit || !cid) return;
+            const checklist = {}; students.filter(s => s.classId === cid).forEach(s => { checklist[s.id] = { sub: false, chk: false }; });
+            assignments.push({ id: uid(), title: tit, classId: cid, due: document.getElementById('asn-due').value, checklist });
+            saveAll(); closeM('m-add-assignment'); cf(['asn-tit', 'asn-due']); renderAsnList(); renderAsnCheck();
         }
-
-        function renderAssignmentFilters() {
-            const cf = document.getElementById('filter-assign-class').value;
-            const sel = document.getElementById('filter-assign-name');
-            const cur = sel.value;
+        function renderAsnList() {
+            const cid = document.getElementById('fasn-cls').value, sel = document.getElementById('fasn-nam'), cv = sel.value;
             sel.innerHTML = '<option value="">Select Assignment</option>';
-            const filtered = assignments.filter(a => !cf || a.classId === cf);
-            filtered.forEach(a => {
-                const o = document.createElement('option');
-                o.value = a.id; o.textContent = a.title;
-                sel.appendChild(o);
-            });
-            if (cur) sel.value = cur;
+            assignments.filter(a => !cid || a.classId === cid).forEach(a => { const o = document.createElement('option'); o.value = a.id; o.textContent = a.title + (a.due ? ' (' + a.due + ')' : ''); sel.appendChild(o); });
+            if (cv) sel.value = cv;
         }
-
-        function loadAssignmentChecklist() {
-            renderAssignmentFilters();
-            const aId = document.getElementById('filter-assign-name').value;
-            const cl = document.getElementById('assign-checklist');
-            if (!aId) { cl.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div>Select an assignment to see the checklist</div>'; return; }
-            const asn = assignments.find(a => a.id === aId);
-            if (!asn) return;
-            const classStudents = students.filter(s => s.classId === asn.classId);
-            if (!classStudents.length) { cl.innerHTML = '<div class="empty-state">No students in this class.</div>'; return; }
-            cl.innerHTML = classStudents.map(s => {
-                const row = asn.checklist[s.id] || { submitted: false, checked: false };
-                return `<div class="student-row">
-      <span class="student-name">${s.roll ? s.roll + '. ' : ''}${s.name}</span>
-      <span class="check-col"><input type="checkbox" ${row.submitted ? 'checked' : ''} onchange="updateChecklist('${aId}','${s.id}','submitted',this.checked)" title="Submitted"></span>
-      <span class="check-col"><input type="checkbox" ${row.checked ? 'checked' : ''} onchange="updateChecklist('${aId}','${s.id}','checked',this.checked)" title="Record Checked"></span>
+        function renderAsnCheck() {
+            renderAsnList();
+            const aid = document.getElementById('fasn-nam').value, list = document.getElementById('asn-list');
+            if (!aid) { list.innerHTML = '<div class="empty"><div class="empty-icon">📌</div>Select an assignment</div>'; return; }
+            const asn = assignments.find(a => a.id === aid); if (!asn) return;
+            const cls = students.filter(s => s.classId === asn.classId);
+            if (!cls.length) { list.innerHTML = '<div class="empty">No students</div>'; return; }
+            list.innerHTML = cls.map(s => {
+                const r = asn.checklist[s.id] || { sub: false, chk: false };
+                return `<div class="s-row"><span class="s-name">${s.roll ? s.roll + '. ' : ''}${s.name}</span>
+      <span class="s-col"><input type="checkbox" class="t-check" ${r.sub ? 'checked' : ''} onchange="updAsn('${aid}','${s.id}','sub',this.checked)"></span>
+      <span class="s-col"><input type="checkbox" class="t-check" ${r.chk ? 'checked' : ''} onchange="updAsn('${aid}','${s.id}','chk',this.checked)"></span>
     </div>`;
             }).join('');
         }
-
-        function updateChecklist(aId, sId, field, val) {
-            const asn = assignments.find(a => a.id === aId);
-            if (!asn) return;
-            if (!asn.checklist[sId]) asn.checklist[sId] = { submitted: false, checked: false };
-            asn.checklist[sId][field] = val;
-            saveAll();
+        function updAsn(aid, sid, field, val) { const asn = assignments.find(a => a.id === aid); if (!asn) return; if (!asn.checklist[sid]) asn.checklist[sid] = { sub: false, chk: false }; asn.checklist[sid][field] = val; saveAll(); }
+        function exportAsnCSV() {
+            const aid = document.getElementById('fasn-nam').value; if (!aid) return;
+            const asn = assignments.find(a => a.id === aid); if (!asn) return;
+            const cls = students.filter(s => s.classId === asn.classId);
+            let csv = 'Roll,Name,Submitted,Checked\n';
+            cls.forEach(s => { const r = asn.checklist[s.id] || {}; csv += `${s.roll || ''},${s.name},${r.sub ? 'Yes' : 'No'},${r.chk ? 'Yes' : 'No'}\n`; });
+            dlCSV(csv, asn.title.replace(/\s/g, '_') + '.csv');
         }
 
-        function exportAssignmentCSV() {
-            const aId = document.getElementById('filter-assign-name').value;
-            if (!aId) return;
-            const asn = assignments.find(a => a.id === aId);
-            if (!asn) return;
-            const classStudents = students.filter(s => s.classId === asn.classId);
-            let csv = 'Roll No,Name,Submitted,Record Checked\n';
-            classStudents.forEach(s => {
-                const row = asn.checklist[s.id] || { submitted: false, checked: false };
-                csv += `${s.roll || ''},${s.name},${row.submitted ? 'Yes' : 'No'},${row.checked ? 'Yes' : 'No'}\n`;
-            });
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `${asn.title.replace(/\s/g, '_')}_checklist.csv`;
-            a.click();
+        // ═══ FILES ═══
+        function uploadFile() {
+            const tit = document.getElementById('uf-tit').value.trim(); if (!tit) return;
+            const fk = document.getElementById('uf-fil').dataset.key || null;
+            files.push({ id: uid(), title: tit, classId: document.getElementById('uf-cls').value, type: document.getElementById('uf-typ').value, fileKey: fk, date: new Date().toLocaleDateString('en-IN') });
+            saveAll(); closeM('m-upload-file'); cf(['uf-tit']); document.getElementById('uf-prv').textContent = ''; delete document.getElementById('uf-fil').dataset.key; renderFiles();
         }
+        function renderFiles() {
+            const cf2 = document.getElementById('ff-cls').value, tf = document.getElementById('ff-typ').value;
+            const f = files.filter(x => (!cf2 || x.classId === cf2) && (!tf || x.type === tf)).slice().reverse();
+            const grid = document.getElementById('file-grid');
+            if (!f.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📁</div>No files yet</div>'; return; }
+            const icons = { PPT: '📊', PDF: '📄', Other: '📎' }, badges = { PPT: 'badge-yellow', PDF: 'badge-red', Other: 'badge-gray' };
+            grid.innerHTML = f.map(x => {
+                const c = classes.find(cl => cl.id === x.classId), fd = x.fileKey && ufStore[x.fileKey];
+                return `<div class="file-card"><div class="file-card-icon">${icons[x.type] || '📎'}</div>
+      <div class="file-card-name">${x.title}</div>
+      <div class="file-card-meta">${c ? c.name : 'General'} · ${x.date}</div>
+      <span class="badge ${badges[x.type] || 'badge-gray'}" style="margin-bottom:8px">${x.type}</span>
+      <div class="file-card-acts">
+        ${fd ? `<a href="${fd.data}" download="${fd.name}" class="btn btn-sm btn-secondary">⬇</a>` : ''}
+        <button class="btn btn-sm btn-danger" onclick="delFile('${x.id}')">Del</button>
+      </div></div>`;
+            }).join('');
+        }
+        function delFile(id) { files = files.filter(f => f.id !== id); saveAll(); renderFiles(); }
 
-        // ============================================================
-        // TODOS
-        // ============================================================
+        // ═══ NOTICES ═══
+        function addNotice() {
+            const tit = document.getElementById('ntc-tit').value.trim(); if (!tit) return;
+            notices.unshift({ id: uid(), title: tit, classId: document.getElementById('ntc-cls').value, body: document.getElementById('ntc-bod').value, date: new Date().toLocaleDateString('en-IN') });
+            saveAll(); closeM('m-add-notice'); cf(['ntc-tit', 'ntc-bod']); renderNotices();
+        }
+        function renderNotices() {
+            const list = document.getElementById('notice-list');
+            if (!notices.length) { list.innerHTML = '<div class="empty"><div class="empty-icon">📢</div>No notices</div>'; return; }
+            list.innerHTML = notices.map(n => {
+                const c = classes.find(x => x.id === n.classId);
+                return `<div class="notice-item"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><div class="notice-title">${n.title}</div><button class="btn btn-sm btn-danger" style="flex-shrink:0" onclick="delNotice('${n.id}')">✕</button></div>${n.body ? `<div class="notice-body">${n.body}</div>` : ''}<div class="notice-meta">${n.date}${c ? ' · ' + c.name : ' · General'}</div></div>`;
+            }).join('');
+        }
+        function delNotice(id) { notices = notices.filter(n => n.id !== id); saveAll(); renderNotices(); }
+
+        // ═══ TODO ═══
         function addTodo() {
-            const text = document.getElementById('todo-input').value.trim();
-            if (!text) return;
-            todos.push({
-                id: uid(), text,
-                priority: document.getElementById('todo-priority').value,
-                due: document.getElementById('todo-due').value,
-                done: false
-            });
-            saveAll(); clearFields(['todo-input', 'todo-due']); renderTodos(); renderDashboard();
+            const text = document.getElementById('todo-in').value.trim(); if (!text) return;
+            todos.push({ id: uid(), text, pri: document.getElementById('todo-pri').value, due: document.getElementById('todo-due').value, done: false });
+            saveAll(); cf(['todo-in', 'todo-due']); renderTodos(); renderDash();
         }
-
-        function toggleTodoById(id) {
-            const t = todos.find(x => x.id === id);
-            if (t) { t.done = !t.done; saveAll(); renderTodos(); renderDashboard(); }
-        }
-
-        function deleteTodo(id) {
-            todos = todos.filter(t => t.id !== id); saveAll(); renderTodos(); renderDashboard();
-        }
-
+        function toggleTodo(id) { const t = todos.find(x => x.id === id); if (t) { t.done = !t.done; saveAll(); renderTodos(); renderDash(); } }
+        function delTodo(id) { todos = todos.filter(t => t.id !== id); saveAll(); renderTodos(); renderDash(); }
         function renderTodos() {
-            const pending = todos.filter(t => !t.done);
-            const done = todos.filter(t => t.done);
-            document.getElementById('todo-count').textContent = pending.length;
-
-            const list = document.getElementById('todo-list');
-            if (!pending.length) { list.innerHTML = '<div class="empty-state" style="padding:16px 0;">All done! 🎉</div>'; }
-            else {
-                list.innerHTML = pending.map(t => {
-                    const pb = { high: 'badge-red', normal: 'badge-blue', low: 'badge-gray' }[t.priority];
-                    return `<div class="todo-item">
-        <input type="checkbox" onchange="toggleTodoById('${t.id}')">
-        <span class="todo-text">${t.text}</span>
-        <span class="badge ${pb}">${t.priority}</span>
-        ${t.due ? `<span class="todo-meta">${t.due}</span>` : ''}
-        <button class="btn btn-sm" style="padding:2px 6px;background:none;border:none;cursor:pointer;color:var(--muted);" onclick="deleteTodo('${t.id}')">✕</button>
-      </div>`;
-                }).join('');
-            }
-
-            const dlist = document.getElementById('todo-done-list');
-            if (!done.length) { dlist.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:8px 0;">No completed tasks yet.</div>'; }
-            else {
-                dlist.innerHTML = done.map(t => `
-      <div class="todo-item">
-        <input type="checkbox" checked onchange="toggleTodoById('${t.id}')">
-        <span class="todo-text done">${t.text}</span>
-        <button class="btn btn-sm" style="padding:2px 6px;background:none;border:none;cursor:pointer;color:var(--muted);" onclick="deleteTodo('${t.id}')">✕</button>
-      </div>`).join('');
-            }
+            const pending = todos.filter(t => !t.done), done = todos.filter(t => t.done);
+            document.getElementById('todo-cnt').textContent = pending.length;
+            const pb = { high: 'badge-red', normal: 'badge-blue', low: 'badge-gray' };
+            const tl = document.getElementById('todo-list');
+            tl.innerHTML = !pending.length ? `<div class="empty" style="padding:16px">All done! 🎉</div>` :
+                pending.map(t => `<div class="todo-item"><input type="checkbox" class="t-check" onchange="toggleTodo('${t.id}')"><span class="t-text">${t.text}</span><span class="badge ${pb[t.pri] || 'badge-gray'}">${t.pri}</span>${t.due ? `<span class="t-meta">${t.due}</span>` : ''}<button class="t-del" onclick="delTodo('${t.id}')">✕</button></div>`).join('');
+            const dl2 = document.getElementById('todo-done');
+            dl2.innerHTML = !done.length ? `<div style="padding:12px 14px;font-size:13px;color:var(--muted)">No completed tasks</div>` :
+                done.map(t => `<div class="todo-item"><input type="checkbox" class="t-check" checked onchange="toggleTodo('${t.id}')"><span class="t-text done">${t.text}</span><button class="t-del" onclick="delTodo('${t.id}')">✕</button></div>`).join('');
         }
 
-        // ============================================================
-        // HELPERS
-        // ============================================================
+        // ═══ HELPERS ═══
         function uid() { return Math.random().toString(36).substr(2, 9); }
-        function clearFields(ids) { ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); }
-        function refreshAll() { renderDashboard(); }
+        function cf(ids) { ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); }
+        function dlCSV(content, filename) { const blob = new Blob([content], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); }
     </script>
 </body>
 
